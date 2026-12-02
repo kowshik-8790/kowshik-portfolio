@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" rx="20" fill="#080C16"/>
+  <rect x="16" y="16" width="1168" height="688" rx="16" fill="#0E1626" stroke="#818CF8" stroke-opacity="0.3" stroke-width="1.5"/>
+  <rect x="36" y="36" width="1128" height="64" rx="12" fill="#111B2C" stroke="#1E293B"/>
+  <text x="60" y="75" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="22" font-weight="700">Bank Loan Credit Risk &amp; Underwriting — Power BI View</text>
+  <rect x="850" y="50" width="292" height="36" rx="8" fill="#080C16" stroke="#818CF8" stroke-opacity="0.4"/>
+  <text x="996" y="73" text-anchor="middle" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">SCREENSHOT PLACEHOLDER</text>
+
+  <rect x="36" y="120" width="265" height="106" rx="12" fill="#111B2C" stroke="#1E293B"/>
+  <text x="58" y="152" fill="#94A3B8" font-family="Inter, sans-serif" font-size="14">TOTAL FUNDED CAPITAL</text>
+  <text x="58" y="196" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">$190.8M</text>
+
+  <rect x="323" y="120" width="265" height="106" rx="12" fill="#111B2C" stroke="#1E293B"/>
+  <text x="345" y="152" fill="#94A3B8" font-family="Inter, sans-serif" font-size="14">APPROVAL RATE</text>
+  <text x="345" y="196" fill="#4ADE80" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">96.85%</text>
+
+  <rect x="610" y="120" width="265" height="106" rx="12" fill="#111B2C" stroke="#1E293B"/>
+  <text x="632" y="152" fill="#94A3B8" font-family="Inter, sans-serif" font-size="14">AVG FUNDED LOAN</text>
+  <text x="632" y="196" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">$19,702</text>
+
+  <rect x="897" y="120" width="267" height="106" rx="12" fill="#111B2C" stroke="#1E293B"/>
+  <text x="919" y="152" fill="#94A3B8" font-family="Inter, sans-serif" font-size="14">LOAN APPLICATIONS</text>
+  <text x="919" y="196" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">10,000+</text>
+
+  <!-- Grade Risk Matrix -->
+  <rect x="36" y="246" width="700" height="430" rx="14" fill="#111B2C" stroke="#1E293B"/>
+  <text x="60" y="284" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="17" font-weight="600">Default Rate % by Credit Grade (A–F)</text>
+  <rect x="90" y="585" width="72" height="45" rx="6" fill="#4ADE80"/>
+  <text x="126" y="575" text-anchor="middle" fill="#4ADE80" font-family="JetBrains Mono, monospace" font-size="13">4.07%</text>
+  <text x="126" y="655" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="14">Grade A</text>
+
+  <rect x="195" y="545" width="72" height="85" rx="6" fill="#38BDF8"/>
+  <text x="231" y="535" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="13">8.94%</text>
+  <text x="231" y="655" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="14">Grade B</text>
+
+  <rect x="300" y="485" width="72" height="145" rx="6" fill="#38BDF8"/>
+  <text x="336" y="475" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="13">16.32%</text>
+  <text x="336" y="655" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="14">Grade C</text>
+
+  <rect x="405" y="425" width="72" height="205" rx="6" fill="#818CF8"/>
+  <text x="441" y="415" text-anchor="middle" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="13">24.74%</text>
+  <text x="441" y="655" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="14">Grade D</text>
+
+  <rect x="510" y="360" width="72" height="270" rx="6" fill="#F59E0B"/>
+  <text x="546" y="350" text-anchor="middle" fill="#F59E0B" font-family="JetBrains Mono, monospace" font-size="13">34.66%</text>
+  <text x="546" y="655" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="14">Grade E</text>
+
+  <rect x="615" y="315" width="72" height="315" rx="6" fill="#EF4444"/>
+  <text x="651" y="305" text-anchor="middle" fill="#EF4444" font-family="JetBrains Mono, monospace" font-size="13">42.34%</text>
+  <text x="651" y="655" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="14">Grade F</text>
+
+  <!-- Donut Summary -->
+  <rect x="756" y="246" width="408" height="430" rx="14" fill="#111B2C" stroke="#1E293B"/>
+  <text x="780" y="284" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="17" font-weight="600">Portfolio Quality Split</text>
+  <circle cx="960" cy="445" r="105" stroke="#4ADE80" stroke-width="34" stroke-dasharray="568 92"/>
+  <circle cx="960" cy="445" r="105" stroke="#EF4444" stroke-width="34" stroke-dasharray="92 568" stroke-dashoffset="-568"/>
+  <text x="960" y="440" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="26" font-weight="700">86.1%</text>
+  <text x="960" y="468" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13">Good Loan Capital</text>
+  <text x="800" y="625" fill="#4ADE80" font-family="Inter, sans-serif" font-size="14">Good Loans: $164.22M</text>
+  <text x="800" y="652" fill="#EF4444" font-family="Inter, sans-serif" font-size="14">Charged Off / Default: $26.60M</text>
+</svg>

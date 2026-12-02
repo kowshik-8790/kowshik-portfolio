@@ -1,0 +1,550 @@
+/**
+ * Centralized Portfolio Configuration
+ * ---------------------------------------------------------------------------
+ * Update personal details, links, resume path, skills, experience,
+ * certifications, projects, dashboard screenshots, and contact service keys
+ * in this single file.
+ */
+
+export const portfolioConfig = {
+  brand: {
+    logoText: 'KOWSHIK.',
+    siteUrl: 'https://kasanaboinakowshik.me',
+    siteTitle: 'Kasanaboina Kowshik | Data Analyst & Business Intelligence Portfolio',
+    footerTagline: 'Built with React, Tailwind CSS, Motion & Recharts — Data Analytics Edition.',
+  },
+
+  personal: {
+    name: 'Kasanaboina Kowshik',
+    shortName: 'Kowshik',
+    profession: 'Entry-Level Data Analyst',
+    university: 'Parul University',
+    degree: 'B.Tech in Computer Science (Artificial Intelligence)',
+    expectedGraduation: 'May 2027',
+    location: 'Telangana, India',
+    email: 'kasanaboinakowshik@gmail.com',
+    // Keep personal phone hidden unless explicitly enabled by setting showPhone: true
+    showPhone: false,
+    phone: '',
+    linkedin: 'https://linkedin.com/in/kasanaboina-kowshik',
+    github: 'https://github.com/kowshik-8790',
+    openToWork: true,
+    statusText: 'Open to Internships & Entry-Level Data Analyst Roles',
+    // Replace with your professional headshot in /public/images/ (e.g., '/images/kowshik-profile.jpg')
+    profileImage: '/images/profile-placeholder.svg',
+    profileImageIsPlaceholder: true,
+  },
+
+  hero: {
+    greeting: "Hello, I'm Kasanaboina Kowshik.",
+    typingRoles: [
+      'Data Analyst',
+      'Business Intelligence Enthusiast',
+      'Power BI Dashboard Developer',
+      'SQL & Python Developer',
+      'Data Visualization Enthusiast',
+    ],
+    tagline:
+      'Transforming raw data into actionable insights through analytics, visualization and business intelligence.',
+    // Sample BI telemetry shown in the Hero mini-dashboard widget (clearly labeled as project summary)
+    heroTelemetry: [
+      { quarter: 'Q1', volume: 22.1, margin: 18.6 },
+      { quarter: 'Q2', volume: 24.2, margin: 18.4 },
+      { quarter: 'Q3', volume: 26.1, margin: 18.0 },
+      { quarter: 'Q4', volume: 30.5, margin: 17.4 },
+      { quarter: 'Q1*', volume: 23.8, margin: 18.3 },
+      { quarter: 'Q4*', volume: 34.2, margin: 17.4 },
+    ],
+  },
+
+  resume: {
+    filePath: '/resume/Kowshik_Data_Analyst_Resume.pdf',
+    fileName: 'Kowshik_Data_Analyst_Resume.pdf',
+    lastUpdated: 'Resume PDF Linked',
+  },
+
+  kpis: [
+    {
+      id: 'records',
+      value: 25000,
+      suffix: '+',
+      label: 'Records Analyzed',
+      sublabel: 'Across 3 Portfolio Datasets',
+      category: 'Project Dataset Metric',
+      accent: 'sky',
+    },
+    {
+      id: 'projects',
+      value: 3,
+      suffix: '',
+      label: 'Key Analytics Projects',
+      sublabel: 'BI, Credit Risk & Predictive ML',
+      category: 'Portfolio Scope',
+      accent: 'indigo',
+    },
+    {
+      id: 'dax',
+      value: 25,
+      suffix: '+',
+      label: 'DAX Measures Built',
+      sublabel: 'MoM, YoY & Margin Health KPIs',
+      category: 'BI Engineering',
+      accent: 'green',
+    },
+    {
+      id: 'forage',
+      value: 2,
+      suffix: '',
+      label: 'Forage Simulations',
+      sublabel: 'Deloitte & Tata Credentials',
+      category: 'Verified Simulation',
+      accent: 'sky',
+    },
+  ],
+
+  kpiDisclaimer:
+    'Metrics above reflect portfolio project datasets (12,000+ retail transactions, 10,000+ loan applications, 2,500+ academic records) and completed Forage virtual job simulations—not commercial employment figures.',
+
+  about: {
+    headline: 'Bridging Raw Data, Relational Warehousing & Executive Storytelling',
+    paragraphs: [
+      'I am a final-year B.Tech Computer Science (Artificial Intelligence) student at Parul University, graduating in May 2027, with a sharp focus on Data Analytics, Business Intelligence, Data Visualization, and Predictive Analytics.',
+      'Across my hands-on projects and virtual simulations, I work end-to-end across the analytics lifecycle: ingesting messy CSV and Excel sources with Python (Pandas/NumPy), cleaning and validating records, designing Star-Schema dimensional models in MySQL and SQLite, and authoring 25+ custom DAX measures inside Power BI.',
+      'I enjoy translating complex multi-table datasets into clear executive dashboards, automated Excel workbooks, and reproducible statistical findings that help decision-makers recover margins, control credit risk, and act early on emerging trends.',
+    ],
+    highlights: [
+      { label: 'Data Modeling', value: 'Star-Schema (Fact & Dimension Tables)' },
+      { label: 'BI & Reporting', value: 'Power BI, 25+ DAX Measures, Advanced Excel' },
+      { label: 'Querying & ETL', value: 'MySQL 8.0, SQLite, Python (Pandas & NumPy)' },
+      { label: 'Predictive ML', value: 'Scikit-Learn Regression, Classification & Anomaly Checks' },
+    ],
+  },
+
+  skillCategories: [
+    {
+      id: 'programming-querying',
+      title: 'Programming & Querying',
+      accent: 'sky',
+      description: 'Relational querying, window analytics, CTEs, and scripted data workflows.',
+      skills: [
+        { name: 'Python', icon: 'python' },
+        { name: 'SQL', icon: 'sql' },
+        { name: 'MySQL 8.0', icon: 'mysql' },
+        { name: 'SQLite', icon: 'sqlite' },
+        { name: 'Joins & CTEs', icon: 'database' },
+        { name: 'Window Functions', icon: 'layers' },
+        { name: 'Query Optimization', icon: 'zap' },
+      ],
+    },
+    {
+      id: 'data-analysis',
+      title: 'Data Analysis',
+      accent: 'indigo',
+      description: 'Exploratory analysis, statistical validation, and reproducible ETL cleaning.',
+      skills: [
+        { name: 'Pandas', icon: 'pandas' },
+        { name: 'NumPy', icon: 'numpy' },
+        { name: 'Exploratory Data Analysis', icon: 'search' },
+        { name: 'Statistical Analysis', icon: 'chart' },
+        { name: 'Data Cleaning', icon: 'sparkles' },
+        { name: 'Data Validation', icon: 'shield' },
+      ],
+    },
+    {
+      id: 'business-intelligence',
+      title: 'Business Intelligence',
+      accent: 'green',
+      description: 'Dimensional modeling, executive KPI design, and interactive visual reporting.',
+      skills: [
+        { name: 'Power BI', icon: 'powerbi' },
+        { name: 'DAX Measures', icon: 'dax' },
+        { name: 'Data Modeling', icon: 'schema' },
+        { name: 'Star-Schema', icon: 'star' },
+        { name: 'KPI Reporting', icon: 'kpi' },
+        { name: 'Data Visualization', icon: 'pie' },
+      ],
+    },
+    {
+      id: 'advanced-excel',
+      title: 'Excel',
+      accent: 'green',
+      description: 'Automated multi-sheet executive workbooks, lookups, and scenario modeling.',
+      skills: [
+        { name: 'Pivot Tables', icon: 'excel' },
+        { name: 'Power Query', icon: 'etl' },
+        { name: 'XLOOKUP', icon: 'search' },
+        { name: 'INDEX / MATCH', icon: 'table' },
+        { name: 'Nested IFs', icon: 'gitbranch' },
+        { name: 'What-If Analysis', icon: 'sliders' },
+      ],
+    },
+    {
+      id: 'tools',
+      title: 'Tools & Ecosystem',
+      accent: 'sky',
+      description: 'Version control, interactive web apps, and REST API testing.',
+      skills: [
+        { name: 'Git', icon: 'git' },
+        { name: 'GitHub', icon: 'github' },
+        { name: 'VS Code', icon: 'vscode' },
+        { name: 'Flask', icon: 'flask' },
+        { name: 'Postman', icon: 'postman' },
+        { name: 'REST APIs', icon: 'api' },
+      ],
+    },
+  ],
+
+  experience: [
+    {
+      id: 'deloitte-forage',
+      role: 'Data Analytics Job Simulation',
+      organization: 'Deloitte',
+      platform: 'Forage',
+      type: 'Virtual Job Simulation (Non-Employment Credential)',
+      completedDate: 'July 29, 2025',
+      location: 'Remote / Virtual Program',
+      summary:
+        'Completed Deloitte’s practical Data Analytics job simulation on Forage, executing end-to-end exploratory data analysis, data validation, anomaly detection, and executive BI dashboard storytelling.',
+      highlights: [
+        'Performed exploratory data analysis (EDA) and structured data validation across simulated client transaction datasets to isolate operational anomalies and improve reporting accuracy.',
+        'Applied statistical checks and anomaly detection workflows to surface outliers, missing fields, and delinquency indicators.',
+        'Engineered executive BI dashboard views and concise statistical summaries tailored for non-technical leadership stakeholders.',
+      ],
+      skills: ['Exploratory Data Analysis', 'Data Validation', 'Anomaly Detection', 'Executive BI Dashboards', 'Statistical Reporting'],
+      certificateId: 'deloitte-forage-cert',
+      certificateImage: '/images/deloitte-certificate.png',
+      certificatePdf: '/certificates/Deloitte_Data_Analytics_Certificate.pdf',
+    },
+  ],
+
+  projects: [
+    {
+      id: 'sales-performance-bi',
+      title: 'Sales Performance & Business Intelligence Dashboard',
+      category: 'Business Intelligence',
+      tagline: 'Star-Schema retail warehouse & Power BI executive suite tracking $28.8M in multi-year sales.',
+      datasetBadge: 'Project Dataset: 12,000+ Transaction Records',
+      technologies: ['Python', 'Pandas', 'NumPy', 'MySQL 8.0', 'Power BI', 'Advanced Excel', 'DAX'],
+      screenshot: '/images/sales-dashboard-placeholder.svg',
+      screenshotIsPlaceholder: true,
+      githubUrl: 'https://github.com/kowshik-8790/Sales-analysis-Dashboard',
+      liveUrl: null, // Set live Power BI / web URL here if published later
+      liveNote: 'Power BI Desktop (.pbix) & Local Python/MySQL Pipeline (No public Power BI Service link)',
+      keyMetrics: [
+        { label: 'Records Analyzed', value: '12,000+', tone: 'sky' },
+        { label: 'Regions Covered', value: '4 Regions', tone: 'indigo' },
+        { label: 'Sales Volume', value: '$28.8M', tone: 'sky' },
+        { label: 'Operating Profit', value: '$5.16M', tone: 'green' },
+        { label: 'DAX Measures', value: '25+', tone: 'indigo' },
+        { label: 'Projected Margin Recovery', value: '$420K+', tone: 'green' },
+      ],
+      caseStudy: {
+        overview:
+          'An end-to-end enterprise sales performance analytics solution combining a Python ETL pipeline, a normalized MySQL 8.0 Star-Schema data warehouse, 25+ custom Power BI DAX measures, and automated multi-sheet Excel executive workbooks.',
+        businessProblem:
+          'Multi-year retail transactions across four U.S. regions (West, Central, South, East) exhibited uneven profitability despite strong top-line revenue growth. Leadership lacked visibility into whether regional margin compression stemmed from shipping costs, product mix, or unmonitored promotional discounting.',
+        datasetDescription:
+          '12,000+ raw multi-year retail order records (2023–2025) spanning 7,994 distinct orders and 66,278 units sold across Technology, Furniture, and Office Supplies categories, enriched with customer segments, regional territories, shipping SLAs, and discount bands.',
+        dataCleaning: [
+          'Normalized mixed date string formats into ISO calendar keys linked to a dedicated dim_date table.',
+          'Parsed currency strings, clipped extreme numeric outliers, and deduplicated overlapping order line entries in Pandas.',
+          'Validated referential integrity across foreign keys before loading into MySQL 8.0 and SQLite.',
+        ],
+        sqlAndEda: {
+          description:
+            'Authored analytical SQL scripts utilizing CTEs and window functions (LAG, rolling 3-month averages, NTILE) to track MoM/YoY growth, regional discount leakage, and customer RFM segmentation.',
+          snippetTitle: 'sql/03_kpi_analysis.sql — MoM Revenue & Rolling 3M Average',
+          code: `WITH monthly_metrics AS (
+    SELECT d.year, d.month, d.month_year,
+           ROUND(SUM(f.sales), 2) AS monthly_revenue,
+           ROUND((SUM(f.profit) / SUM(f.sales)) * 100, 2) AS monthly_margin_pct
+    FROM fact_sales f
+    JOIN dim_date d ON f.order_date = d.date_id
+    GROUP BY d.year, d.month, d.month_year
+)
+SELECT month_year, monthly_revenue, monthly_margin_pct,
+       ROUND(((monthly_revenue - LAG(monthly_revenue) OVER (ORDER BY year, month))
+         / NULLIF(LAG(monthly_revenue) OVER (ORDER BY year, month), 0)) * 100, 2) AS mom_growth_pct,
+       ROUND(AVG(monthly_revenue) OVER (
+         ORDER BY year, month ROWS BETWEEN 2 PRECEDING AND CURRENT ROW
+       ), 2) AS rolling_3m_avg_revenue
+FROM monthly_metrics;`,
+        },
+        modeling: {
+          title: 'Star-Schema Data Model & 25+ DAX Measures',
+          details: [
+            'Modeled central fact_sales table connected via single-directional 1:* relationships to dim_customers, dim_products, dim_regions, and dim_date.',
+            'Built 25+ DAX measures for Total Revenue, Net Profit, Profit Margin %, MoM/YoY Growth %, Rolling 3M Revenue, and Dynamic Margin Health status indicators.',
+            'Automated multi-tab Excel reporting with XLOOKUP, INDEX/MATCH, Pivot Tables, and conditional margin alerts.',
+          ],
+        },
+        insights: [
+          'Overall portfolio generated $28.80M in sales and $5.16M in operating profit (17.92% blended margin).',
+          'West ($9.51M, 21.73% margin) and East ($4.93M, 21.07% margin) strongly outperformed Central (14.50%) and South (14.13%).',
+          'Excessive discretionary promotional discounts (averaging ~27.3%–27.6%) in Central and South compressed margins on high-volume SKUs like MacBook Pro 14 M3 (7.99% margin).',
+        ],
+        recommendations: [
+          'Enforce promotional discount governance capping rep-level discounts at 15% in Central and South to recover an estimated $420,000+ in annual operating margin.',
+          'Bundle discount-sensitive hardware SKUs with high-margin accessories and ergonomic furniture (22%–24% margin) to lift blended deal profitability.',
+          'Optimize fulfillment routing—60% of shipments averaged 7.3 days—by targeting regional cross-dock hubs to cut transit SLAs below 4.5 days.',
+        ],
+        chartDataNote: 'Derived from project dataset aggregations (sales-data-analysis-dashboard).',
+        regionalChart: [
+          { region: 'West', revenueM: 9.51, profitM: 2.07, margin: 21.73, avgDiscount: 21.5 },
+          { region: 'Central', revenueM: 7.62, profitM: 1.10, margin: 14.50, avgDiscount: 27.3 },
+          { region: 'South', revenueM: 6.73, profitM: 0.95, margin: 14.13, avgDiscount: 27.6 },
+          { region: 'East', revenueM: 4.93, profitM: 1.04, margin: 21.07, avgDiscount: 21.4 },
+        ],
+        trendChart: [
+          { period: '2023-Q1', revenueM: 2.05, margin: 19.27 },
+          { period: '2023-Q4', revenueM: 2.75, margin: 17.78 },
+          { period: '2024-Q1', revenueM: 2.21, margin: 18.64 },
+          { period: '2024-Q4', revenueM: 3.05, margin: 17.41 },
+          { period: '2025-Q1', revenueM: 2.38, margin: 18.28 },
+          { period: '2025-Q4', revenueM: 3.42, margin: 17.35 },
+        ],
+      },
+    },
+    {
+      id: 'bank-loan-credit-risk',
+      title: 'Bank Loan Credit Risk & Underwriting Analytics',
+      category: 'Risk Analytics',
+      tagline: 'Portfolio risk & underwriting BI analysis across 10,000+ loan applications ($190.8M funded).',
+      datasetBadge: 'Project Dataset: 10,000+ Loan Applications',
+      technologies: ['Python', 'Pandas', 'MySQL', 'Power BI', 'Advanced Excel', 'SQLite'],
+      screenshot: '/images/loan-dashboard-placeholder.svg',
+      screenshotIsPlaceholder: true,
+      githubUrl: 'https://github.com/kowshik-8790/Bank-Loan-Risk-Analysis',
+      liveUrl: null,
+      liveNote: 'Power BI Desktop (.pbix) & Local SQLite/MySQL Analytics Suite (No public Power BI Service link)',
+      keyMetrics: [
+        { label: 'Applications Reviewed', value: '10,000+', tone: 'sky' },
+        { label: 'Funded Portfolio', value: '$190.8M', tone: 'indigo' },
+        { label: 'Approval Rate', value: '96.85%', tone: 'green' },
+        { label: 'Avg Funded Loan', value: '$19,702', tone: 'sky' },
+        { label: 'Portfolio Default Rate', value: '13.83%', tone: 'indigo' },
+        { label: 'Grades E & F Default', value: '34%–42%', tone: 'green' },
+      ],
+      caseStudy: {
+        overview:
+          'A credit portfolio & underwriting analytics platform built with Python, MySQL/SQLite Star-Schema modeling, Power BI drill-through dashboards, and styled Excel executive reports to quantify approval velocity, charge-off severity, FICO bands, and Debt-to-Income (DTI) exposure.',
+        businessProblem:
+          'With a high 96.85% loan approval rate across $190.82M in funded principal, credit losses reached $18.19M (13.83% portfolio default rate). Risk officers needed granular grade-by-grade and DTI segmentation to tighten subprime underwriting without choking prime lending volume.',
+        datasetDescription:
+          '10,000+ historical loan applications (9,685 approved, 315 rejected) containing borrower annual income ($72.9K average), FICO scores, Debt-to-Income ratios (24.06% average), loan grades A–F, funded amounts, cash recoveries ($168.83M collected), and charge-off statuses.',
+        dataCleaning: [
+          'Sanitized percentage strings (interest rates, DTI), currency amounts, and missing employment length entries in Python/Pandas.',
+          'Classified loans into Good Loans (Fully Paid & Current: $164.22M) versus Bad Loans (Charged Off / Default: $26.60M).',
+          'Created FICO tier buckets, DTI risk brackets, and Star-Schema tables (fact_loans, dim_borrowers, dim_geography, dim_date).',
+        ],
+        sqlAndEda: {
+          description:
+            'Executed credit stratification queries in MySQL 8.0 and SQLite using conditional aggregation and NTILE(4) quartiles to isolate loss concentration across grades A through F.',
+          snippetTitle: 'sql/05_portfolio_risk_segmentation.sql — Risk Grade Stratification (A–F)',
+          code: `SELECT
+    f.grade,
+    COUNT(f.application_id) AS loans_funded,
+    ROUND(SUM(f.funded_amount), 2) AS capital_deployed,
+    ROUND(AVG(f.fico_score), 1) AS avg_fico,
+    SUM(f.is_default) AS charged_off_loans,
+    ROUND((SUM(f.is_default) / COUNT(f.application_id)) * 100, 2) AS default_rate_pct,
+    ROUND(SUM(f.net_loss_amount), 2) AS realized_loss
+FROM fact_loans f
+WHERE f.is_approved = 1
+GROUP BY f.grade
+ORDER BY f.grade ASC;`,
+        },
+        modeling: {
+          title: 'Credit KPI Warehouse & Drill-Through Architecture',
+          details: [
+            'Built 25+ credit underwriting DAX measures tracking Approval %, Rejection %, Funded Capital, Average Loan ($19,702), Default %, and Net Loss Severity.',
+            'Designed interactive Power BI slicers by credit grade, home ownership, verification status, and loan purpose with drill-through borrower tables.',
+            'Generated automated multi-tab Excel underwriting packs for portfolio review.',
+          ],
+        },
+        insights: [
+          'Subprime Grades E (34.66% default rate) and F (42.34% default rate) accounted for only 6.88% of funded volume yet generated 21.8% ($3.96M) of total credit losses.',
+          'Applicants with Debt-to-Income (DTI) > 30% experienced a 2.87x higher default rate compared to low-DTI borrowers (<15%).',
+          'Mortgage holders demonstrated significantly lower default incidence (11.4%) than renters (16.9%).',
+        ],
+        recommendations: [
+          'Raise minimum underwriting FICO threshold from 580 to 620, eliminating an estimated 62% of severe Grade E/F defaults while impacting only ~6.8% of origination volume.',
+          'Enforce a hard 30% front-end DTI cap on unsecured personal loans or require secondary income verification.',
+          'Implement risk-adjusted pricing tiers and automated early-warning triggers in Power BI for Grades D–F.',
+        ],
+        chartDataNote: 'Derived from project dataset aggregations (bank-loan-risk-analysis).',
+        gradeChart: [
+          { grade: 'Grade A', defaultRate: 4.07, fundedM: 43.74, avgFico: 798.8 },
+          { grade: 'Grade B', defaultRate: 8.94, fundedM: 58.00, avgFico: 730.2 },
+          { grade: 'Grade C', defaultRate: 16.32, fundedM: 48.49, avgFico: 685.3 },
+          { grade: 'Grade D', defaultRate: 24.74, fundedM: 27.71, avgFico: 650.8 },
+          { grade: 'Grade E', defaultRate: 34.66, fundedM: 10.36, avgFico: 621.4 },
+          { grade: 'Grade F', defaultRate: 42.34, fundedM: 2.52, avgFico: 599.2 },
+        ],
+        qualitySplit: [
+          { name: 'Good Loans (Paid & Current)', value: 164.22 },
+          { name: 'Bad Loans (Charged Off)', value: 26.60 },
+        ],
+      },
+    },
+    {
+      id: 'student-academic-prediction',
+      title: 'Student Academic Performance Prediction Application',
+      category: 'Predictive Analytics',
+      tagline: 'Dual-task Gradient Boosting ML & Flask analytics app for score prediction, risk alerts & batch CSV scoring.',
+      datasetBadge: 'Project Dataset: 2,500+ Academic Records',
+      technologies: ['Python', 'Scikit-Learn', 'Flask', 'SQLite', 'HTML', 'CSS', 'REST APIs'],
+      screenshot: '/images/student-ml-placeholder.svg',
+      screenshotIsPlaceholder: true,
+      githubUrl: 'https://github.com/kowshik-8790/Student-Performance-Prediction',
+      liveUrl: null,
+      liveNote: 'Local Flask + SQLite ML Web Application (Configurable if deployed)',
+      keyMetrics: [
+        { label: 'Records Analyzed', value: '2,500+', tone: 'sky' },
+        { label: 'Model Pipeline', value: 'Gradient Boosting', tone: 'indigo' },
+        { label: 'Classification Acc.', value: '85.6%*', tone: 'green' },
+        { label: '5-Fold CV R² (Regr.)', value: '85.91%*', tone: 'indigo' },
+        { label: 'ROC-AUC (Classif.)', value: '93.97%*', tone: 'green' },
+        { label: 'Batch & Audit DB', value: 'CSV + SQLite', tone: 'sky' },
+      ],
+      caseStudy: {
+        overview:
+          'An end-to-end predictive analytics web application built with Scikit-Learn, Flask, SQLite, and Chart.js. The system runs two clearly separated supervised learning tasks on student behavioral and academic attributes: continuous final exam score prediction (regression) and passing vs. at-risk student identification (binary classification), paired with anomaly detection and SQLite audit logging.',
+        businessProblem:
+          'Educators often identify struggling students only after final exams conclude. Academic advisors needed an early-warning analytics tool capable of estimating expected exam scores, flagging at-risk cohorts, and spotting behavioral anomalies (e.g., high prior performers suddenly dropping) from attendance and study patterns.',
+        datasetDescription:
+          '2,500+ structured student academic records (2,000 train / 500 holdout test split) capturing previous exam scores, attendance rate, weekly study hours, tutoring sessions, sleep hours, parental education level, extracurricular participation, and internet access.',
+        dataCleaning: [
+          'Applied Scikit-Learn ColumnTransformer pipelines with StandardScaler for numerical features and OneHotEncoder for categorical demographics.',
+          'Validated feature ranges (0–100% attendance, realistic study/sleep bounds) prior to model training and API inference.',
+          'Logged every individual and batch CSV prediction into SQLite (student_records.db) for longitudinal auditability.',
+        ],
+        sqlAndEda: {
+          description:
+            'Analyzed correlations between prior scores, attendance, weekly study hours, and outcomes, plus SQLite schema queries powering historical cohort monitoring.',
+          snippetTitle: 'database/schema.sql — Prediction Audit & Risk Tracking',
+          code: `SELECT
+    predicted_grade,
+    COUNT(*) AS student_count,
+    ROUND(AVG(attendance_rate), 2) AS avg_attendance,
+    ROUND(AVG(study_hours_per_week), 2) AS avg_study_hours,
+    SUM(CASE WHEN is_anomaly = 1 THEN 1 ELSE 0 END) AS flagged_anomalies
+FROM prediction_logs
+GROUP BY predicted_grade
+ORDER BY predicted_grade ASC;`,
+        },
+        modeling: {
+          title: 'Separated Regression vs. Classification Task Evaluation (Editable Project Benchmarks)',
+          note:
+            'Task separation: Numeric score forecasting uses Regression metrics (R², MAE, RMSE), while Pass vs. At-Risk detection uses Classification metrics (Accuracy, Precision, Recall, F1, ROC-AUC). Values below come from models/model_metrics.json in the project repo and are editable in portfolioConfig.js if re-validated on external data.',
+          regressionMetrics: [
+            { metric: 'Holdout Test R²', value: '84.53%' },
+            { metric: '5-Fold CV Mean R²', value: '85.91%' },
+            { metric: 'Mean Absolute Error (MAE)', value: '3.58 marks' },
+            { metric: 'Root Mean Squared Error (RMSE)', value: '4.39 marks' },
+          ],
+          classificationMetrics: [
+            { metric: 'Test Accuracy', value: '85.60%' },
+            { metric: 'Precision', value: '85.71%' },
+            { metric: 'Recall', value: '87.02%' },
+            { metric: 'F1-Score', value: '86.36%' },
+            { metric: 'ROC-AUC Score', value: '93.97%' },
+          ],
+          details: [
+            'Trained and compared Gradient Boosting pipelines with 5-fold cross-validation across 2,500 records (500-sample holdout test set).',
+            'Built real-time anomaly detection rules flagging sudden drops against historical exam performance.',
+            'Exposed /api/predict and /api/metrics REST endpoints plus bulk CSV cohort upload in Flask.',
+          ],
+        },
+        insights: [
+          'Previous exam score carried the largest feature importance (63.89%), followed by weekly study hours (18.31%) and attendance rate (8.83%).',
+          'Separating score regression (MAE 3.58 marks) from pass/at-risk classification (93.97% ROC-AUC) gave educators both exact score forecasts and high-recall risk alerts.',
+          'Batch CSV upload and SQLite persistence enabled rapid cohort-level screening rather than one-off manual checks.',
+        ],
+        recommendations: [
+          'Trigger automated advisor outreach whenever predicted score falls below threshold or anomaly rules detect >15% drop from prior exam score.',
+          'Validate the Gradient Boosting pipeline periodically against real institutional semester cohorts to recalibrate thresholds.',
+          'Prioritize attendance and structured weekly study coaching, which together explain ~27.1% of model importance beyond prior scores.',
+        ],
+        chartDataNote: 'Metrics & feature importances from project models/model_metrics.json (editable benchmark values).',
+        featureImportanceChart: [
+          { feature: 'Previous Score', importance: 63.89 },
+          { feature: 'Study Hours / Wk', importance: 18.31 },
+          { feature: 'Attendance Rate', importance: 8.83 },
+          { feature: 'Sleep Hours', importance: 2.80 },
+          { feature: 'Tutoring Sessions', importance: 2.07 },
+          { feature: 'Demographics / Other', importance: 4.10 },
+        ],
+      },
+    },
+  ],
+
+  certifications: [
+    {
+      id: 'tata-forage-cert',
+      title: 'Data Visualisation: Empowering Business with Effective Insights',
+      issuer: 'Tata Group',
+      platform: 'Forage',
+      completedDate: 'January 31, 2025',
+      credentialType: 'Virtual Experience Certificate',
+      verificationUrl: '', // Add official Forage verification URL when available
+      verificationCode: 'Enrolment Code: R8TcqC98qbjc2c5pn',
+      thumbnail: '/images/tata-certificate.png',
+      pdfUrl: '/certificates/Tata_Data_Visualisation_Certificate.pdf',
+      thumbnailIsPlaceholder: false,
+      skills: ['Business Framing', 'Visual Selection', 'Executive Storytelling', 'Insight Communication'],
+    },
+    {
+      id: 'deloitte-forage-cert',
+      title: 'Deloitte Data Analytics Job Simulation',
+      issuer: 'Deloitte',
+      platform: 'Forage',
+      completedDate: 'July 29, 2025',
+      credentialType: 'Virtual Job Simulation Certificate',
+      verificationUrl: '', // Add official Forage verification URL when available
+      verificationCode: 'Enrolment Code: 6Qumo5QXnCzCy3uXz',
+      thumbnail: '/images/deloitte-certificate.png',
+      pdfUrl: '/certificates/Deloitte_Data_Analytics_Certificate.pdf',
+      thumbnailIsPlaceholder: false,
+      skills: ['EDA', 'Data Validation', 'Anomaly Detection', 'Executive BI Dashboards', 'Statistical Reporting'],
+    },
+  ],
+
+  education: [
+    {
+      id: 'parul-university',
+      institution: 'Parul University',
+      degree: 'B.Tech in Computer Science (Artificial Intelligence)',
+      location: 'Vadodara, Gujarat',
+      period: 'Expected Graduation: May 2027',
+      scoreLabel: 'Final-Year Undergraduate',
+      description:
+        'Focused on Computer Science fundamentals, Artificial Intelligence, Relational Databases (SQL), Statistical Analysis, Python Programming, and Applied Machine Learning.',
+    },
+    {
+      id: 'tsbie-intermediate',
+      institution: 'Telangana State Board of Intermediate Education',
+      degree: 'Class XII (Senior Secondary)',
+      location: 'Telangana, India',
+      period: 'Completed: 2023',
+      scoreLabel: 'Score: 81%',
+      description:
+        'Built strong quantitative foundations in Mathematics, Analytical Reasoning, and Sciences prior to pursuing B.Tech in Computer Science (AI).',
+    },
+  ],
+
+  contact: {
+    // Supported providers: 'formspree' | 'emailjs' | 'mailto'
+    // 1) For Formspree: set provider: 'formspree' and paste your endpoint ID (e.g. 'https://formspree.io/f/yourFormId')
+    // 2) For EmailJS: set provider: 'emailjs' and fill serviceId, templateId, publicKey
+    // 3) Otherwise falls back cleanly to opening the user's email client with prefilled details
+    provider: 'formspree',
+    formspreeEndpoint: '',
+    emailjs: {
+      serviceId: '',
+      templateId: '',
+      publicKey: '',
+    },
+    responseNote: 'Typically responds within 24 hours for internships and entry-level Data Analyst roles.',
+  },
+};

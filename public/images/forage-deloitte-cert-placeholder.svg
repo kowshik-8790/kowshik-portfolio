@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" fill="none">
+  <rect width="1000" height="700" rx="20" fill="#080C16"/>
+  <rect x="28" y="28" width="944" height="644" rx="16" fill="#111B2C" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="44" y="44" width="912" height="612" rx="12" stroke="#1E293B" stroke-dasharray="6 6"/>
+  <text x="500" y="110" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" letter-spacing="3">CERTIFICATE PREVIEW PLACEHOLDER</text>
+  <text x="500" y="175" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="18" font-weight="600">FORAGE VIRTUAL EXPERIENCE PROGRAM</text>
+  <text x="500" y="255" text-anchor="middle" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="34" font-weight="800">Deloitte — Data Analytics Job Simulation</text>
+  <text x="500" y="330" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="19">Awarded to</text>
+  <text x="500" y="385" text-anchor="middle" fill="#4ADE80" font-family="Inter, sans-serif" font-size="30" font-weight="700">Kasanaboina Kowshik</text>
+  <text x="500" y="455" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="17">Completed practical tasks in Exploratory Data Analysis, Data Validation,</text>
+  <text x="500" y="485" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="17">Anomaly Detection, Executive BI Dashboards, and Statistical Reporting.</text>
+  <rect x="330" y="545" width="340" height="52" rx="10" fill="#080C16" stroke="#38BDF8" stroke-opacity="0.35"/>
+  <text x="500" y="577" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600">Completed: July 29, 2025</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#080C16"/>
+  <circle cx="950" cy="140" r="240" fill="#38BDF8" fill-opacity="0.09"/>
+  <circle cx="240" cy="520" r="220" fill="#818CF8" fill-opacity="0.09"/>
+  <rect x="64" y="64" width="1072" height="502" rx="28" fill="#111B2C" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="2"/>
+  <text x="120" y="160" fill="#38BDF8" font-family="Inter, sans-serif" font-size="22" font-weight="700" letter-spacing="3">DATA ANALYTICS &amp; BUSINESS INTELLIGENCE PORTFOLIO</text>
+  <text x="120" y="250" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="60" font-weight="800">Kasanaboina Kowshik</text>
+  <text x="120" y="310" fill="#94A3B8" font-family="Inter, sans-serif" font-size="28" font-weight="500">Entry-Level Data Analyst  |  SQL  |  Python  |  Power BI  |  Excel</text>
+  <rect x="120" y="380" width="220" height="100" rx="16" fill="#080C16" stroke="#38BDF8" stroke-opacity="0.3"/>
+  <text x="145" y="425" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">25,000+</text>
+  <text x="145" y="458" fill="#94A3B8" font-family="Inter, sans-serif" font-size="16">Records Analyzed</text>
+  <rect x="370" y="380" width="220" height="100" rx="16" fill="#080C16" stroke="#818CF8" stroke-opacity="0.3"/>
+  <text x="395" y="425" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">25+ DAX</text>
+  <text x="395" y="458" fill="#94A3B8" font-family="Inter, sans-serif" font-size="16">Custom BI Measures</text>
+  <rect x="620" y="380" width="240" height="100" rx="16" fill="#080C16" stroke="#4ADE80" stroke-opacity="0.3"/>
+  <text x="645" y="425" fill="#4ADE80" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">3 Projects</text>
+  <text x="645" y="458" fill="#94A3B8" font-family="Inter, sans-serif" font-size="16">BI, Credit Risk &amp; ML</text>
+</svg>

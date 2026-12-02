@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" fill="none">
+  <rect width="1000" height="700" rx="20" fill="#080C16"/>
+  <rect x="28" y="28" width="944" height="644" rx="16" fill="#111B2C" stroke="#818CF8" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="44" y="44" width="912" height="612" rx="12" stroke="#1E293B" stroke-dasharray="6 6"/>
+  <text x="500" y="110" text-anchor="middle" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" letter-spacing="3">CERTIFICATE PREVIEW PLACEHOLDER</text>
+  <text x="500" y="175" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="18" font-weight="600">TATA GROUP — VIA FORAGE</text>
+  <text x="500" y="250" text-anchor="middle" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="30" font-weight="800">Data Visualisation: Empowering Business</text>
+  <text x="500" y="292" text-anchor="middle" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="30" font-weight="800">with Effective Insights</text>
+  <text x="500" y="355" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="19">Awarded to</text>
+  <text x="500" y="405" text-anchor="middle" fill="#4ADE80" font-family="Inter, sans-serif" font-size="30" font-weight="700">Kasanaboina Kowshik</text>
+  <text x="500" y="468" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="17">Framing business scenarios, selecting effective chart types,</text>
+  <text x="500" y="498" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="17">designing executive visuals, and communicating insights to leadership.</text>
+  <rect x="320" y="545" width="360" height="52" rx="10" fill="#080C16" stroke="#818CF8" stroke-opacity="0.35"/>
+  <text x="500" y="577" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600">Completed: January 31, 2025</text>
+</svg>

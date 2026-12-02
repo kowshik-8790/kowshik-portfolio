@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" rx="20" fill="#080C16"/>
+  <rect x="16" y="16" width="1168" height="688" rx="16" fill="#0E1626" stroke="#4ADE80" stroke-opacity="0.3" stroke-width="1.5"/>
+  <rect x="36" y="36" width="1128" height="64" rx="12" fill="#111B2C" stroke="#1E293B"/>
+  <text x="60" y="75" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="22" font-weight="700">Student Academic Performance Prediction — Flask &amp; ML Analytics</text>
+  <rect x="850" y="50" width="292" height="36" rx="8" fill="#080C16" stroke="#4ADE80" stroke-opacity="0.4"/>
+  <text x="996" y="73" text-anchor="middle" fill="#4ADE80" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">APP PREVIEW PLACEHOLDER</text>
+
+  <rect x="36" y="120" width="265" height="106" rx="12" fill="#111B2C" stroke="#1E293B"/>
+  <text x="58" y="152" fill="#94A3B8" font-family="Inter, sans-serif" font-size="14">RECORDS ANALYZED</text>
+  <text x="58" y="196" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">2,500+</text>
+
+  <rect x="323" y="120" width="265" height="106" rx="12" fill="#111B2C" stroke="#1E293B"/>
+  <text x="345" y="152" fill="#94A3B8" font-family="Inter, sans-serif" font-size="14">CLASSIFICATION ACC.</text>
+  <text x="345" y="196" fill="#4ADE80" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">85.6%</text>
+
+  <rect x="610" y="120" width="265" height="106" rx="12" fill="#111B2C" stroke="#1E293B"/>
+  <text x="632" y="152" fill="#94A3B8" font-family="Inter, sans-serif" font-size="14">5-FOLD CV R² (REGR.)</text>
+  <text x="632" y="196" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">85.91%</text>
+
+  <rect x="897" y="120" width="267" height="106" rx="12" fill="#111B2C" stroke="#1E293B"/>
+  <text x="919" y="152" fill="#94A3B8" font-family="Inter, sans-serif" font-size="14">ROC-AUC SCORE</text>
+  <text x="919" y="196" fill="#4ADE80" font-family="JetBrains Mono, monospace" font-size="30" font-weight="700">93.97%</text>
+
+  <!-- Feature Importance -->
+  <rect x="36" y="246" width="660" height="430" rx="14" fill="#111B2C" stroke="#1E293B"/>
+  <text x="60" y="284" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="17" font-weight="600">Gradient Boosting Feature Importance (%)</text>
+  <text x="60" y="348" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="15">Previous Exam Score (63.89%)</text>
+  <rect x="60" y="362" width="580" height="16" rx="8" fill="#1E293B"/>
+  <rect x="60" y="362" width="480" height="16" rx="8" fill="#38BDF8"/>
+
+  <text x="60" y="424" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="15">Weekly Study Hours (18.31%)</text>
+  <rect x="60" y="438" width="580" height="16" rx="8" fill="#1E293B"/>
+  <rect x="60" y="438" width="240" height="16" rx="8" fill="#818CF8"/>
+
+  <text x="60" y="500" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="15">Attendance Rate (8.83%)</text>
+  <rect x="60" y="514" width="580" height="16" rx="8" fill="#1E293B"/>
+  <rect x="60" y="514" width="145" height="16" rx="8" fill="#4ADE80"/>
+
+  <text x="60" y="576" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="15">Sleep &amp; Tutoring Sessions (4.87%)</text>
+  <rect x="60" y="590" width="580" height="16" rx="8" fill="#1E293B"/>
+  <rect x="60" y="590" width="90" height="16" rx="8" fill="#38BDF8"/>
+
+  <!-- Pipeline Card -->
+  <rect x="716" y="246" width="448" height="430" rx="14" fill="#111B2C" stroke="#1E293B"/>
+  <text x="740" y="284" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="17" font-weight="600">Dual-Task ML Inference &amp; SQLite Audit</text>
+  <rect x="740" y="320" width="400" height="72" rx="10" fill="#080C16" stroke="#38BDF8" stroke-opacity="0.3"/>
+  <text x="760" y="352" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">POST /api/predict</text>
+  <text x="760" y="376" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13">Score Regressor (MAE: 3.58) + Risk Classifier</text>
+
+  <rect x="740" y="414" width="400" height="72" rx="10" fill="#080C16" stroke="#818CF8" stroke-opacity="0.3"/>
+  <text x="760" y="446" fill="#818CF8" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">Anomaly Detection Engine</text>
+  <text x="760" y="470" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13">Flags sudden score drops &amp; attendance divergence</text>
+
+  <rect x="740" y="508" width="400" height="72" rx="10" fill="#080C16" stroke="#4ADE80" stroke-opacity="0.3"/>
+  <text x="760" y="540" fill="#4ADE80" font-family="JetBrains Mono, monospace" font-size="14" font-weight="600">Batch CSV &amp; SQLite Persistence</text>
+  <text x="760" y="564" fill="#94A3B8" font-family="Inter, sans-serif" font-size="13">Cohort scoring logged to student_records.db</text>
+</svg>
