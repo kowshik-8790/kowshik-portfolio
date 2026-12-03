@@ -82,6 +82,12 @@ git push -u origin main
 4. Output Directory: `dist`
 5. Click **Deploy**. Your site and `/resume/Kowshik_Data_Analyst_Resume.pdf` will be live immediately.
 
+### Deploy Directly on GitHub Pages (Included Workflow)
+1. Push your code to `main` (`git push`).
+2. On GitHub, open your repository **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **GitHub Actions**.
+4. GitHub will automatically run `.github/workflows/deploy.yml` and publish your portfolio at `https://kowshik-8790.github.io/kowshik-portfolio/`.
+
 ### Connect Custom Domain (`kasanaboinakowshik.me`)
+- **GitHub Pages**: Once you purchase `kasanaboinakowshik.me`, enter it under **Settings → Pages → Custom domain** and add GitHub Pages DNS records at your registrar.
 - **Vercel**: Open **Project Settings -> Domains**, add `kasanaboinakowshik.me`, and configure the DNS `A` / `CNAME` records at your domain registrar.
-- **GitHub Pages**: `public/CNAME` is already configured with `kasanaboinakowshik.me`.
