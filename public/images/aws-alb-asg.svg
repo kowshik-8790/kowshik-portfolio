@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <rect width="1200" height="720" rx="20" fill="#080C16"/>
+  <rect x="16" y="16" width="1168" height="688" rx="16" fill="#0E1626" stroke="#4ADE80" stroke-opacity="0.3" stroke-width="1.5"/>
+  <rect x="40" y="36" width="1120" height="60" rx="12" fill="#111B2C" stroke="#1E293B"/>
+  <text x="64" y="73" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="22" font-weight="700">Multi-AZ Auto Scaling Web App — ALB + ASG + CloudWatch</text>
+  <rect x="410" y="135" width="380" height="90" rx="14" fill="#111B2C" stroke="#38BDF8" stroke-width="2"/>
+  <text x="600" y="175" text-anchor="middle" fill="#38BDF8" font-family="Inter, sans-serif" font-size="19" font-weight="700">Application Load Balancer (ALB)</text>
+  <text x="600" y="202" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="13">Multi-AZ Public Subnets · /health 20s Probes</text>
+  <path d="M500 225 L340 295" stroke="#38BDF8" stroke-width="2.5"/>
+  <path d="M700 225 L860 295" stroke="#38BDF8" stroke-width="2.5"/>
+  <rect x="110" y="295" width="440" height="160" rx="14" fill="#111B2C" stroke="#4ADE80" stroke-width="2"/>
+  <text x="330" y="340" text-anchor="middle" fill="#4ADE80" font-family="Inter, sans-serif" font-size="18" font-weight="700">EC2 Instance — Availability Zone A</text>
+  <text x="330" y="375" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="13">Flask + Gunicorn Systemd Service</text>
+  <text x="330" y="405" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="13">IMDSv2 Enforced (HttpTokens: required)</text>
+  <text x="330" y="432" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">SG Ingress: ALB Security Group Only</text>
+  <rect x="650" y="295" width="440" height="160" rx="14" fill="#111B2C" stroke="#4ADE80" stroke-width="2"/>
+  <text x="870" y="340" text-anchor="middle" fill="#4ADE80" font-family="Inter, sans-serif" font-size="18" font-weight="700">EC2 Instance — Availability Zone B</text>
+  <text x="870" y="375" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="13">Flask + Gunicorn Systemd Service</text>
+  <text x="870" y="405" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="13">IMDSv2 Enforced (HttpTokens: required)</text>
+  <text x="870" y="432" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="12">SG Ingress: ALB Security Group Only</text>
+  <rect x="110" y="500" width="980" height="135" rx="14" fill="#111B2C" stroke="#818CF8" stroke-width="2"/>
+  <text x="600" y="544" text-anchor="middle" fill="#818CF8" font-family="Inter, sans-serif" font-size="19" font-weight="700">Auto Scaling Group (Min: 2 · Max: 6) + Amazon CloudWatch</text>
+  <text x="600" y="578" text-anchor="middle" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="14">Target Tracking Policy: ASGAverageCPUUtilization &gt; 50% triggers automatic Scale-Out</text>
+  <text x="600" y="608" text-anchor="middle" fill="#4ADE80" font-family="JetBrains Mono, monospace" font-size="13">Provisioned via AWS CloudFormation &amp; Terraform + CPU Load Stress Test Suite</text>
+</svg>

@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useMemo } from 'react';
 import { MotionConfig } from 'motion/react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -13,24 +13,22 @@ import Contact from './components/Contact';
 import { LightboxModal, ResumeModal, BackToTop, Footer } from './components/Modals';
 import { portfolioConfig } from './config/portfolioConfig';
 
-const SECTION_IDS = [
-  'home',
-  'about',
-  'skills',
-  'experience',
-  'projects',
-  'certifications',
-  'education',
-  'contact',
-];
+function parseHashState() {
+  const hash = window.location.hash || '';
 
-function getProjectFromHash() {
-  const hash = window.location.hash;
   if (hash.startsWith('#project/')) {
     const id = hash.replace('#project/', '');
-    return portfolioConfig.projects.find((p) => p.id === id) || null;
+    const daProj = portfolioConfig.projects.find((p) => p.id === id);
+    if (daProj) return { track: 'data-analyst', projectId: id };
+    const awsProj = portfolioConfig.awsCareer.projects.find((p) => p.id === id);
+    if (awsProj) return { track: 'aws-cloud', projectId: id };
   }
-  return null;
+
+  if (hash.startsWith('#/aws-cloud') || hash === '#aws-cloud') {
+    return { track: 'aws-cloud', projectId: null };
+  }
+
+  return { track: 'data-analyst', projectId: null };
 }
 
 export default function App() {
@@ -38,13 +36,44 @@ export default function App() {
     const saved = localStorage.getItem('kowshik-theme');
     return saved ? saved === 'dark' : true;
   });
+
+  const initialState = useMemo(() => parseHashState(), []);
+  const [activeTrack, setActiveTrack] = useState(initialState.track);
+  const [selectedProjectId, setSelectedProjectId] = useState(initialState.projectId);
   const [activeSection, setActiveSection] = useState('home');
-  const [selectedProjectId, setSelectedProjectId] = useState(() => {
-    const proj = getProjectFromHash();
-    return proj ? proj.id : null;
-  });
   const [lightboxItem, setLightboxItem] = useState(null);
   const [resumeModalOpen, setResumeModalOpen] = useState(false);
+
+  // Build active career page configuration
+  const trackData = useMemo(() => {
+    if (activeTrack === 'aws-cloud') {
+      return portfolioConfig.awsCareer;
+    }
+    return {
+      id: 'data-analyst',
+      label: 'Data Analyst',
+      statusText: portfolioConfig.personal.statusText,
+      hero: {
+        eyebrow: 'Data Analytics • Business Intelligence • Predictive Modeling',
+        greeting: portfolioConfig.hero.greeting,
+        typingRoles: portfolioConfig.hero.typingRoles,
+        tagline: portfolioConfig.hero.tagline,
+      },
+      resume: {
+        ...portfolioConfig.resume,
+        modalTitle: `${portfolioConfig.personal.name} — Data Analyst Resume`,
+      },
+      about: {
+        paragraphs: portfolioConfig.about.paragraphs,
+        snapshot: {
+          targetRoles: 'Data Analyst Intern • Junior Data Analyst • BI Analyst (Power BI / SQL)',
+        },
+      },
+      skillCategories: portfolioConfig.skillCategories,
+      projects: portfolioConfig.projects,
+      certifications: portfolioConfig.certifications,
+    };
+  }, [activeTrack]);
 
   // Apply theme class to <html>
   useEffect(() => {
@@ -58,12 +87,21 @@ export default function App() {
     }
   }, [darkMode]);
 
-  // Listen to browser hashchange for case study navigation
+  // Update document title for active career page
+  useEffect(() => {
+    document.title =
+      activeTrack === 'aws-cloud'
+        ? 'Kasanaboina Kowshik | AWS Cloud Engineer Portfolio'
+        : portfolioConfig.brand.siteTitle;
+  }, [activeTrack]);
+
+  // Listen to browser hashchange for track & case study navigation
   useEffect(() => {
     const onHashChange = () => {
-      const proj = getProjectFromHash();
-      setSelectedProjectId(proj ? proj.id : null);
-      if (proj) {
+      const parsed = parseHashState();
+      setActiveTrack(parsed.track);
+      setSelectedProjectId(parsed.projectId);
+      if (parsed.projectId || window.location.hash.startsWith('#/')) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
     };
@@ -78,6 +116,17 @@ export default function App() {
       return;
     }
 
+    const sectionIds = [
+      'home',
+      'about',
+      'skills',
+      ...(activeTrack === 'data-analyst' ? ['experience'] : []),
+      'projects',
+      'certifications',
+      'education',
+      'contact',
+    ];
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -89,19 +138,31 @@ export default function App() {
       { rootMargin: '-30% 0px -55% 0px', threshold: 0.01 }
     );
 
-    SECTION_IDS.forEach((id) => {
+    sectionIds.forEach((id) => {
       const el = document.getElementById(id);
       if (el) observer.observe(el);
     });
 
     return () => observer.disconnect();
-  }, [selectedProjectId]);
+  }, [selectedProjectId, activeTrack]);
+
+  const handleSelectTrack = useCallback((track) => {
+    setActiveTrack(track);
+    setSelectedProjectId(null);
+    setActiveSection('home');
+    window.history.pushState(null, '', track === 'aws-cloud' ? '#/aws-cloud' : '#/data-analyst');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   const handleNavigate = useCallback(
     (sectionId) => {
       if (selectedProjectId) {
         setSelectedProjectId(null);
-        window.history.pushState(null, '', `#${sectionId}`);
+        window.history.pushState(
+          null,
+          '',
+          activeTrack === 'aws-cloud' ? '#/aws-cloud' : '#/data-analyst'
+        );
         setTimeout(() => {
           const el = document.getElementById(sectionId);
           if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -114,7 +175,7 @@ export default function App() {
       }
       setActiveSection(sectionId);
     },
-    [selectedProjectId]
+    [selectedProjectId, activeTrack]
   );
 
   const handleSelectProject = (projectId) => {
@@ -125,7 +186,11 @@ export default function App() {
 
   const handleBackToProjects = () => {
     setSelectedProjectId(null);
-    window.history.pushState(null, '', '#projects');
+    window.history.pushState(
+      null,
+      '',
+      activeTrack === 'aws-cloud' ? '#/aws-cloud' : '#/data-analyst'
+    );
     setTimeout(() => {
       const el = document.getElementById('projects');
       if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -133,7 +198,9 @@ export default function App() {
   };
 
   const activeProject = selectedProjectId
-    ? portfolioConfig.projects.find((p) => p.id === selectedProjectId)
+    ? trackData.projects.find((p) => p.id === selectedProjectId) ||
+      portfolioConfig.projects.find((p) => p.id === selectedProjectId) ||
+      portfolioConfig.awsCareer.projects.find((p) => p.id === selectedProjectId)
     : null;
 
   return (
@@ -143,6 +210,8 @@ export default function App() {
           darkMode={darkMode}
           onToggleTheme={() => setDarkMode((prev) => !prev)}
           activeSection={activeSection}
+          activeTrack={activeTrack}
+          onSelectTrack={handleSelectTrack}
           onNavigate={handleNavigate}
           onOpenResume={() => setResumeModalOpen(true)}
         />
@@ -157,28 +226,44 @@ export default function App() {
           ) : (
             <>
               <Hero
+                activeTrack={activeTrack}
+                trackData={trackData}
                 onExploreWork={() => handleNavigate('projects')}
                 onOpenResume={() => setResumeModalOpen(true)}
               />
-              <About />
-              <Skills />
-              <Experience onViewCertificate={setLightboxItem} />
+              <About
+                paragraphs={trackData.about.paragraphs}
+                targetRoles={trackData.about.snapshot.targetRoles}
+              />
+              <Skills categories={trackData.skillCategories} />
+              {activeTrack === 'data-analyst' && (
+                <Experience onViewCertificate={setLightboxItem} />
+              )}
               <Projects
+                projects={trackData.projects}
                 onSelectProject={handleSelectProject}
                 onZoomImage={setLightboxItem}
               />
-              <Certifications onViewCertificate={setLightboxItem} />
+              <Certifications
+                certifications={trackData.certifications}
+                onViewCertificate={setLightboxItem}
+              />
               <Education />
               <Contact />
             </>
           )}
         </main>
 
-        <Footer onNavigate={handleNavigate} />
+        <Footer />
         <BackToTop />
 
         <LightboxModal item={lightboxItem} onClose={() => setLightboxItem(null)} />
-        <ResumeModal isOpen={resumeModalOpen} onClose={() => setResumeModalOpen(false)} />
+        <ResumeModal
+          isOpen={resumeModalOpen}
+          onClose={() => setResumeModalOpen(false)}
+          resumeConfig={trackData.resume}
+          modalTitle={trackData.resume.modalTitle}
+        />
       </div>
     </MotionConfig>
   );

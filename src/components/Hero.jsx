@@ -22,15 +22,28 @@ const PARTICLES = [
   { id: 8, x: '56%', y: '62%', size: 4, delay: 0.3 },
 ];
 
-export default function Hero({ onExploreWork, onOpenResume }) {
-  const { personal, hero, resume } = portfolioConfig;
+export default function Hero({
+  activeTrack,
+  trackData,
+  onExploreWork,
+  onOpenResume,
+}) {
+  const { personal } = portfolioConfig;
   const [roleIndex, setRoleIndex] = useState(0);
   const [displayedText, setDisplayedText] = useState('');
   const [isDeleting, setIsDeleting] = useState(false);
 
+  // Reset typing animation when switching career pages
+  useEffect(() => {
+    setRoleIndex(0);
+    setDisplayedText('');
+    setIsDeleting(false);
+  }, [activeTrack]);
+
   // Typing animation cycling through roles
   useEffect(() => {
-    const currentRole = hero.typingRoles[roleIndex];
+    const roles = trackData.hero.typingRoles;
+    const currentRole = roles[roleIndex % roles.length];
     const speed = isDeleting ? 38 : 68;
 
     const timer = setTimeout(() => {
@@ -42,12 +55,12 @@ export default function Hero({ onExploreWork, onOpenResume }) {
         setDisplayedText(currentRole.slice(0, displayedText.length - 1));
       } else if (isDeleting && displayedText.length === 0) {
         setIsDeleting(false);
-        setRoleIndex((prev) => (prev + 1) % hero.typingRoles.length);
+        setRoleIndex((prev) => (prev + 1) % roles.length);
       }
     }, speed);
 
     return () => clearTimeout(timer);
-  }, [displayedText, isDeleting, roleIndex, hero.typingRoles]);
+  }, [displayedText, isDeleting, roleIndex, trackData.hero.typingRoles]);
 
   return (
     <section
@@ -64,7 +77,7 @@ export default function Hero({ onExploreWork, onOpenResume }) {
         className="pointer-events-none absolute bottom-10 -right-24 w-96 h-96 rounded-full bg-[#818CF8]/15 blur-3xl"
       />
 
-      {/* Animated Data Particles */}
+      {/* Animated Particles */}
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
         {PARTICLES.map((p) => (
           <motion.span
@@ -87,9 +100,10 @@ export default function Hero({ onExploreWork, onOpenResume }) {
 
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          key={activeTrack}
+          initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
+          transition={{ duration: 0.5 }}
           className="flex flex-col items-center text-center space-y-6"
         >
           {/* Open to Work Indicator */}
@@ -99,16 +113,16 @@ export default function Hero({ onExploreWork, onOpenResume }) {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#4ADE80] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#4ADE80]" />
               </span>
-              <span>Open to Work — {personal.statusText}</span>
+              <span>Open to Work — {trackData.statusText}</span>
             </div>
           )}
 
           <div className="space-y-3">
             <p className="text-sm font-mono-num uppercase tracking-widest text-sky-600 dark:text-[#38BDF8] font-semibold">
-              Data Analytics &bull; Business Intelligence &bull; Predictive Modeling
+              {trackData.hero.eyebrow}
             </p>
             <h1 className="text-3xl sm:text-5xl lg:text-[3.5rem] font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] leading-[1.12]">
-              {hero.greeting}
+              {trackData.hero.greeting}
             </h1>
 
             {/* Animated Typing Role */}
@@ -124,7 +138,7 @@ export default function Hero({ onExploreWork, onOpenResume }) {
           </div>
 
           <p className="text-base sm:text-lg text-slate-600 dark:text-[#94A3B8] max-w-2xl leading-relaxed">
-            {hero.tagline}
+            {trackData.hero.tagline}
           </p>
 
           {/* Primary CTA Buttons */}
@@ -139,8 +153,8 @@ export default function Hero({ onExploreWork, onOpenResume }) {
             </button>
 
             <a
-              href={resume.filePath}
-              download={resume.fileName}
+              href={trackData.resume.filePath}
+              download={trackData.resume.fileName}
               className="inline-flex items-center gap-2 px-5 py-3 rounded-xl glass-card glass-card-hover text-slate-900 dark:text-[#F8FAFC] font-semibold text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
             >
               <Download className="w-4 h-4 text-[#38BDF8]" />

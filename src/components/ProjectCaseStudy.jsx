@@ -174,12 +174,12 @@ export default function ProjectCaseStudy({ project, onBack, onZoomImage }) {
           />
         </div>
 
-        {/* Business Problem & Dataset Description */}
+        {/* Problem & Architecture / Dataset Description */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="glass-card rounded-2xl p-6 space-y-3">
             <div className="flex items-center gap-2 text-[#38BDF8] font-bold text-sm uppercase tracking-wider font-mono-num">
               <Target className="w-4 h-4" />
-              <span>Business Problem</span>
+              <span>Problem &amp; Objective</span>
             </div>
             <p className="text-sm sm:text-base text-slate-700 dark:text-[#94A3B8] leading-relaxed">
               {caseStudy.businessProblem}
@@ -189,7 +189,7 @@ export default function ProjectCaseStudy({ project, onBack, onZoomImage }) {
           <div className="glass-card rounded-2xl p-6 space-y-3">
             <div className="flex items-center gap-2 text-[#818CF8] font-bold text-sm uppercase tracking-wider font-mono-num">
               <Database className="w-4 h-4" />
-              <span>Dataset Description</span>
+              <span>{caseStudy.regionalChart || caseStudy.gradeChart || caseStudy.featureImportanceChart ? 'Dataset Description' : 'Infrastructure & Stack Scope'}</span>
             </div>
             <p className="text-sm sm:text-base text-slate-700 dark:text-[#94A3B8] leading-relaxed">
               {caseStudy.datasetDescription}
@@ -197,10 +197,10 @@ export default function ProjectCaseStudy({ project, onBack, onZoomImage }) {
           </div>
         </div>
 
-        {/* Data Cleaning & Preprocessing */}
+        {/* Implementation Steps */}
         <div className="glass-card rounded-2xl p-6 sm:p-8 space-y-4">
           <h2 className="text-xl font-bold text-slate-900 dark:text-[#F8FAFC]">
-            Data Cleaning &amp; Preprocessing Pipeline
+            {caseStudy.regionalChart || caseStudy.gradeChart || caseStudy.featureImportanceChart ? 'Data Cleaning & Preprocessing Pipeline' : 'Cloud Provisioning & Security Controls'}
           </h2>
           <ul className="space-y-2.5">
             {caseStudy.dataCleaning.map((step, i) => (
@@ -212,13 +212,13 @@ export default function ProjectCaseStudy({ project, onBack, onZoomImage }) {
           </ul>
         </div>
 
-        {/* SQL Queries & EDA */}
+        {/* Code / Architecture Snippet */}
         <div className="glass-card rounded-2xl p-6 sm:p-8 space-y-4">
           <div className="flex items-center justify-between gap-4">
             <div className="flex items-center gap-2 text-[#38BDF8]">
               <Code2 className="w-5 h-5" />
               <h2 className="text-xl font-bold text-slate-900 dark:text-[#F8FAFC]">
-                SQL Queries &amp; Exploratory Data Analysis
+                {caseStudy.regionalChart || caseStudy.gradeChart || caseStudy.featureImportanceChart ? 'SQL Queries & Exploratory Data Analysis' : 'Architecture & Deployment Commands'}
               </h2>
             </div>
             <button
@@ -227,7 +227,7 @@ export default function ProjectCaseStudy({ project, onBack, onZoomImage }) {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono-num bg-slate-100 dark:bg-[#080C16] border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-[#94A3B8] hover:border-[#38BDF8]"
             >
               {copiedSql ? <Check className="w-3.5 h-3.5 text-[#4ADE80]" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copiedSql ? 'Copied' : 'Copy SQL'}</span>
+              <span>{copiedSql ? 'Copied' : 'Copy'}</span>
             </button>
           </div>
           <p className="text-sm text-slate-600 dark:text-[#94A3B8]">{caseStudy.sqlAndEda.description}</p>
@@ -297,7 +297,8 @@ export default function ProjectCaseStudy({ project, onBack, onZoomImage }) {
           </ul>
         </div>
 
-        {/* Project-Specific Interactive Recharts Section */}
+        {/* Project-Specific Interactive Recharts Section (when chart data is present) */}
+        {(caseStudy.regionalChart || caseStudy.gradeChart || caseStudy.featureImportanceChart) && (
         <div className="glass-card rounded-2xl p-6 sm:p-8 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="text-xl font-bold text-slate-900 dark:text-[#F8FAFC]">
@@ -390,6 +391,7 @@ export default function ProjectCaseStudy({ project, onBack, onZoomImage }) {
             </div>
           )}
         </div>
+        )}
 
         {/* Key Insights & Business Recommendations */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" fill="none">
+  <rect width="1000" height="700" rx="20" fill="#080C16"/>
+  <rect x="28" y="28" width="944" height="644" rx="16" fill="#111B2C" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="44" y="44" width="912" height="612" rx="12" stroke="#1E293B" stroke-dasharray="6 6"/>
+  <text x="500" y="115" text-anchor="middle" fill="#38BDF8" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" letter-spacing="3">AWS TRAINING &amp; CERTIFICATION</text>
+  <text x="500" y="220" text-anchor="middle" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="40" font-weight="800">AWS Technical Essentials</text>
+  <text x="500" y="305" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="19">Awarded to</text>
+  <text x="500" y="365" text-anchor="middle" fill="#4ADE80" font-family="Inter, sans-serif" font-size="32" font-weight="700">Kasanaboina Kowshik</text>
+  <text x="500" y="445" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="17">Core AWS Compute (EC2), Storage (S3), Networking (VPC),</text>
+  <text x="500" y="476" text-anchor="middle" fill="#94A3B8" font-family="Inter, sans-serif" font-size="17">Identity &amp; Access Management (IAM), Databases, and Monitoring.</text>
+  <rect x="330" y="545" width="340" height="52" rx="10" fill="#080C16" stroke="#38BDF8" stroke-opacity="0.35"/>
+  <text x="500" y="577" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-size="15" font-weight="600">Completed: May 2026</text>
+</svg>

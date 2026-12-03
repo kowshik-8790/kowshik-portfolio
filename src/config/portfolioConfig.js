@@ -547,4 +547,323 @@ ORDER BY predicted_grade ASC;`,
     },
     responseNote: 'Typically responds within 24 hours for internships and entry-level Data Analyst roles.',
   },
+
+  // Dedicated Career Page 2: AWS Cloud Engineer (#/aws-cloud)
+  awsCareer: {
+    id: 'aws-cloud',
+    label: 'AWS Cloud Engineer',
+    personal: {
+      profession: 'Aspiring AWS Cloud Engineer',
+      statusText: 'Open to Internships & Entry-Level AWS Cloud / Support Roles',
+    },
+    hero: {
+      eyebrow: 'AWS Cloud Infrastructure • Security • Automation',
+      greeting: "Hello, I'm Kasanaboina Kowshik.",
+      typingRoles: [
+        'AWS Cloud Engineer',
+        'Cloud Infrastructure Builder',
+        'VPC & IAM Security Enthusiast',
+        'Linux & Bash Automation Developer',
+        'Terraform & CloudFormation Builder',
+      ],
+      tagline:
+        'Designing, provisioning, and securing resilient cloud infrastructure on Amazon Web Services with Linux, Python, and Infrastructure as Code.',
+    },
+    resume: {
+      filePath: './resume/Kowshik_AWS_Cloud_Resume.pdf',
+      fileName: 'Kowshik_AWS_Cloud_Resume.pdf',
+      modalTitle: 'Kasanaboina Kowshik — AWS Cloud Engineer Resume',
+    },
+    about: {
+      paragraphs: [
+        'I am a final-year B.Tech Computer Science (Artificial Intelligence) student at Parul University, graduating in May 2027, with hands-on experience designing, provisioning, and securing scalable cloud infrastructure on Amazon Web Services (AWS).',
+        'Across my cloud architecture projects, I work with EC2 Linux compute, VPC networking and stateful Security Groups, least-privilege IAM roles, private S3 origins behind CloudFront with Origin Access Control (OAC), Route 53 DNS, Application Load Balancers, and Auto Scaling Groups.',
+        'I enjoy automating deployments with AWS CloudFormation, HashiCorp Terraform, Bash shell scripting, and Python (Boto3), while enforcing security best practices such as IMDSv2 and zero hardcoded credentials.',
+      ],
+      snapshot: {
+        targetRoles: 'Cloud Support Associate • Junior AWS Cloud Engineer • Cloud Operations Intern',
+      },
+    },
+    skillCategories: [
+      {
+        id: 'aws-services',
+        title: 'Amazon Web Services',
+        accent: 'sky',
+        description: 'Core compute, storage, load balancing, edge routing, and cloud observability.',
+        skills: [
+          { name: 'EC2', icon: 'cloud' },
+          { name: 'S3', icon: 'database' },
+          { name: 'IAM', icon: 'lock' },
+          { name: 'VPC', icon: 'network' },
+          { name: 'ALB & Auto Scaling', icon: 'layers' },
+          { name: 'CloudFront & Route 53', icon: 'globe' },
+          { name: 'CloudWatch', icon: 'chart' },
+          { name: 'Lambda & RDS', icon: 'zap' },
+        ],
+      },
+      {
+        id: 'cloud-security',
+        title: 'Cloud Security & Networking',
+        accent: 'indigo',
+        description: 'Least-privilege access, perimeter hardening, and encrypted edge delivery.',
+        skills: [
+          { name: 'Security Groups & NACLs', icon: 'shield' },
+          { name: 'Public / Private Subnets', icon: 'network' },
+          { name: 'Origin Access Control (OAC)', icon: 'lock' },
+          { name: 'IAM Least Privilege', icon: 'shield' },
+          { name: 'SSL / TLS & ACM', icon: 'lock' },
+          { name: 'SSH & DNS', icon: 'terminal' },
+        ],
+      },
+      {
+        id: 'iac-automation',
+        title: 'Infrastructure as Code & Linux',
+        accent: 'green',
+        description: 'Reproducible templates, Linux server administration, and scripted deployments.',
+        skills: [
+          { name: 'AWS CloudFormation', icon: 'cloud' },
+          { name: 'Terraform', icon: 'terraform' },
+          { name: 'Linux (Ubuntu / AL2023)', icon: 'terminal' },
+          { name: 'Bash Scripting', icon: 'terminal' },
+          { name: 'Nginx & Gunicorn', icon: 'api' },
+          { name: 'Systemd Daemons', icon: 'cpu' },
+        ],
+      },
+      {
+        id: 'aws-programming',
+        title: 'Programming & Databases',
+        accent: 'sky',
+        description: 'Backend automation scripts, relational schemas, and RESTful health endpoints.',
+        skills: [
+          { name: 'Python (Boto3)', icon: 'python' },
+          { name: 'SQL & MySQL', icon: 'mysql' },
+          { name: 'SQLite', icon: 'sqlite' },
+          { name: 'Flask & REST APIs', icon: 'flask' },
+        ],
+      },
+      {
+        id: 'aws-tools',
+        title: 'Tools & Version Control',
+        accent: 'indigo',
+        description: 'Source control, CLI tooling, and automated endpoint testing.',
+        skills: [
+          { name: 'Git', icon: 'git' },
+          { name: 'GitHub', icon: 'github' },
+          { name: 'AWS CLI', icon: 'terminal' },
+          { name: 'VS Code', icon: 'vscode' },
+          { name: 'Postman', icon: 'postman' },
+        ],
+      },
+    ],
+    projects: [
+      {
+        id: 'flask-aws-ec2',
+        title: 'Flask Web Application Deployment on AWS',
+        category: 'Compute & Security',
+        tagline:
+          'Production-grade Flask WSGI stack behind Nginx, Gunicorn, Systemd, IAM instance profiles, and stateful Security Groups on Amazon EC2.',
+        datasetBadge: 'Architecture: Client → SG → Nginx → Gunicorn → Flask',
+        technologies: ['AWS EC2', 'IAM Roles', 'Security Groups', 'Nginx', 'Gunicorn', 'Systemd', 'Python'],
+        screenshot: './images/aws-ec2-flask.svg',
+        screenshotIsPlaceholder: true,
+        githubUrl: 'https://github.com/kowshik-8790/Flask-AWS-EC2-Deployment',
+        liveUrl: null,
+        liveNote: 'AWS EC2 Ubuntu Deployment & Automated Bash/Python Verification Suite',
+        keyMetrics: [
+          { label: 'WSGI Architecture', value: 'Nginx + Gunicorn', tone: 'sky' },
+          { label: 'Process Recovery', value: 'Systemd Daemon', tone: 'green' },
+          { label: 'Access Control', value: 'IAM + SG Rules', tone: 'indigo' },
+        ],
+        caseStudy: {
+          overview:
+            'Architected and deployed a production-ready Python Flask web application on Amazon EC2 (Ubuntu Linux) behind an Nginx reverse proxy and Gunicorn WSGI server managed by Linux Systemd.',
+          businessProblem:
+            'Running Flask directly with its built-in development server exposes applications to single-threaded bottlenecks, silent process crashes, and overly permissive network ports.',
+          datasetDescription:
+            'Cloud compute stack running Ubuntu Linux on Amazon EC2 with stateful Security Groups (HTTP 80, HTTPS 443, restricted SSH 22), IAM instance profiles, and an ALB-ready /health JSON endpoint.',
+          dataCleaning: [
+            'Configured stateful Security Group rules restricting SSH (port 22) strictly to admin IP ranges while routing web traffic through Nginx on ports 80/443.',
+            'Attached an AWS IAM Instance Profile so EC2 interacts with CloudWatch Logs and S3 without any hardcoded credentials.',
+            'Engineered a Systemd service unit with Restart=always for automatic crash recovery and boot persistence.',
+          ],
+          sqlAndEda: {
+            description:
+              'Automated deployment (scripts/deploy.sh) and Python availability test suite (scripts/test_availability.py) validating response status codes, latency, and /health JSON liveness contracts.',
+            snippetTitle: 'Architecture Flow & Systemd / Nginx Verification',
+            code: `Client -> AWS Internet Gateway -> Stateful Security Group (80/443, SSH:22)
+       -> Nginx Reverse Proxy (static /static/ caching + X-Forwarded-Proto)
+       -> Gunicorn WSGI (127.0.0.1:5000, 4 sync workers)
+       -> Systemd Daemon (Restart=always) -> Flask 3.0 (/health, /api/diagnostics)`,
+          },
+          modeling: {
+            title: 'Security Hardening & Reliability Controls',
+            details: [
+              'Zero hardcoded AWS secrets: temporary STS credentials issued via EC2 IAM Instance Profile.',
+              'Nginx reverse proxy shields Gunicorn loopback socket (127.0.0.1:5000) from direct public exposure.',
+              'Version-controlled deployment scripts, environment templates, and troubleshooting runbook in GitHub.',
+            ],
+          },
+          insights: [
+            'Separating Nginx static caching from Gunicorn worker threads significantly improved concurrency and response stability.',
+            'Dedicated /health JSON probe endpoints allow seamless promotion behind an Application Load Balancer.',
+          ],
+          recommendations: [
+            'Terminate HTTPS/TLS at an Application Load Balancer using AWS Certificate Manager (ACM) for production domains.',
+            'Forward Systemd journald logs directly to Amazon CloudWatch Logs via the unified CloudWatch Agent.',
+          ],
+        },
+      },
+      {
+        id: 'static-website-aws',
+        title: 'Static Website Hosting on AWS',
+        category: 'Edge & Storage',
+        tagline:
+          'Global static delivery using private Amazon S3, CloudFront CDN with Origin Access Control (OAC), Route 53 DNS, ACM TLS, CloudFormation & Terraform.',
+        datasetBadge: 'IaC: CloudFormation & Terraform + OAC SigV4',
+        technologies: ['Amazon S3', 'CloudFront', 'Route 53', 'AWS IAM', 'ACM', 'CloudFormation', 'Terraform'],
+        screenshot: './images/aws-s3-cloudfront.svg',
+        screenshotIsPlaceholder: true,
+        githubUrl: 'https://github.com/kowshik-8790/Static-Website-Hosting-AWS',
+        liveUrl: null,
+        liveNote: 'Dual CloudFormation & Terraform IaC Repository + Boto3/Bash Deployer',
+        keyMetrics: [
+          { label: 'Origin Security', value: 'Private S3 + OAC', tone: 'green' },
+          { label: 'Edge Network', value: 'CloudFront CDN', tone: 'sky' },
+          { label: 'IaC Templates', value: 'CFN + Terraform', tone: 'indigo' },
+        ],
+        caseStudy: {
+          overview:
+            'A secure, globally distributed static website architecture built with private Amazon S3 object storage, Amazon CloudFront CDN, Route 53 Alias DNS, and ACM SSL/TLS certificates, provisioned via both AWS CloudFormation and Terraform.',
+          businessProblem:
+            'Legacy S3 static website endpoints expose buckets publicly over HTTP only, lacking custom TLS encryption, edge caching, and strict origin access boundaries.',
+          datasetDescription:
+            'Complete Infrastructure-as-Code templates (infrastructure/cloudformation.yaml & infrastructure/terraform/) plus automated Boto3 and Bash asset-sync and CloudFront invalidation scripts.',
+          dataCleaning: [
+            'Enabled all four S3 Block Public Access flags so objects can never be accessed directly via S3 URLs.',
+            'Enforced Origin Access Control (OAC) with SigV4 request signing and an S3 Bucket Policy scoped strictly to AWS:SourceArn.',
+            'Configured CloudFront 301 HTTP-to-HTTPS redirection, Gzip/Brotli compression, and custom 404/403 error routing.',
+          ],
+          sqlAndEda: {
+            description:
+              'Automated CLI deployment workflow provisioning the CloudFormation stack and running cache invalidations after asset sync.',
+            snippetTitle: 'CloudFormation Deployment & Cache Invalidation',
+            code: `aws cloudformation deploy \\
+  --template-file infrastructure/cloudformation.yaml \\
+  --stack-name static-website-production \\
+  --parameter-overrides ProjectName=my-cloud-portfolio Environment=production \\
+  --capabilities CAPABILITY_IAM
+
+./scripts/deploy.sh "$BUCKET_NAME" "$DIST_ID"`,
+          },
+          modeling: {
+            title: 'Dual Infrastructure as Code (CloudFormation + Terraform)',
+            details: [
+              'Full parity between AWS CloudFormation YAML and HashiCorp Terraform HCL definitions.',
+              'Automated Python (Boto3) script syncs assets with content-type detection and triggers CloudFront invalidations.',
+              'Route 53 A/AAAA Alias records paired with automated ACM TLS certificate validation.',
+            ],
+          },
+          insights: [
+            'CloudFront Origin Access Control (OAC) eliminates public S3 bucket exposure while preserving fast edge caching.',
+            'Maintaining both CloudFormation and Terraform templates accelerates repeatable multi-environment provisioning.',
+          ],
+          recommendations: [
+            'Attach AWS WAF managed rule sets to CloudFront for rate-limiting and bot mitigation in high-traffic environments.',
+            'Enable CloudFront access logs into a dedicated S3 logging bucket with lifecycle archival rules.',
+          ],
+        },
+      },
+      {
+        id: 'auto-scaling-aws',
+        title: 'Auto Scaling Web Application on AWS',
+        category: 'High Availability',
+        tagline:
+          'Fault-tolerant multi-AZ architecture with Application Load Balancer, Auto Scaling Group (Min: 2, Max: 6), IMDSv2, and CloudWatch CPU Target Tracking.',
+        datasetBadge: 'Elasticity: Multi-AZ ALB + ASG (Min 2 / Max 6)',
+        technologies: ['Amazon EC2', 'ALB', 'Auto Scaling', 'CloudWatch', 'VPC', 'Terraform', 'CloudFormation'],
+        screenshot: './images/aws-alb-asg.svg',
+        screenshotIsPlaceholder: true,
+        githubUrl: 'https://github.com/kowshik-8790/Auto-Scaling-Web-Application-AWS',
+        liveUrl: null,
+        liveNote: 'Multi-AZ CloudFormation/Terraform Stack + Python Load & Health Scripts',
+        keyMetrics: [
+          { label: 'Availability', value: 'Multi-AZ ALB', tone: 'sky' },
+          { label: 'Scaling Policy', value: '50% CPU Target', tone: 'green' },
+          { label: 'Instance Bounds', value: 'Min 2 · Max 6', tone: 'indigo' },
+        ],
+        caseStudy: {
+          overview:
+            'A high-availability, self-healing AWS web architecture combining a multi-AZ Application Load Balancer, an Auto Scaling Group (Min 2, Max 6), IMDSv2 metadata telemetry, and Amazon CloudWatch CPU target tracking.',
+          businessProblem:
+            'Single-instance deployments cannot survive Availability Zone outages or sudden CPU traffic spikes without manual intervention and downtime.',
+          datasetDescription:
+            'Full VPC, public subnets across 2 AZs, ALB, Target Group (/health 20s interval), Launch Template, ASG, and CloudWatch alarms written in both CloudFormation and Terraform, paired with stress_test.py and health_probe.sh.',
+          dataCleaning: [
+            'Enforced Security Group chaining: EC2 instances accept HTTP port 80 strictly from the ALB Security Group ID, blocking direct public bypass.',
+            'Required IMDSv2 (HttpTokens: required, hop limit 2) on EC2 Launch Templates to mitigate SSRF metadata risks.',
+            'Built IMDSv2-aware Flask telemetry displaying each instance ID and Availability Zone to verify round-robin ALB routing.',
+          ],
+          sqlAndEda: {
+            description:
+              'Automated multi-AZ stack deployment and load-testing workflow verifying scale-out at >50% ASGAverageCPUUtilization.',
+            snippetTitle: 'Multi-AZ Auto Scaling Deployment & Verification',
+            code: `aws cloudformation deploy \\
+  --template-file infrastructure/cloudformation.yaml \\
+  --stack-name production-autoscaling-app \\
+  --parameter-overrides ProjectName=asg-webapp InstanceType=t3.micro \\
+  --capabilities CAPABILITY_IAM
+
+# Trigger CPU load and monitor multi-AZ target group health
+python scripts/stress_test.py && bash scripts/health_probe.sh`,
+          },
+          modeling: {
+            title: 'Elasticity & Fault-Tolerance Design',
+            details: [
+              'Application Load Balancer distributes HTTP traffic across healthy instances in AZ-A and AZ-B.',
+              'Target Tracking Scaling Policy scales instances out when ASGAverageCPUUtilization exceeds 50% and scales in cleanly when load drops.',
+              'Target group /health probes automatically replace unhealthy instances with zero manual intervention.',
+            ],
+          },
+          insights: [
+            'Security Group chaining completely isolates backend EC2 nodes from direct internet scanning.',
+            'Real-time IMDSv2 telemetry on the web dashboard makes round-robin AZ distribution immediately observable.',
+          ],
+          recommendations: [
+            'Place application EC2 instances inside private subnets with NAT Gateway egress for production workloads.',
+            'Add predictive scaling or step-scaling warm-up tuning for spiky scheduled traffic events.',
+          ],
+        },
+      },
+    ],
+    certifications: [
+      {
+        id: 'aws-tech-essentials-cert',
+        title: 'AWS Technical Essentials',
+        issuer: 'AWS Training & Certification',
+        platform: 'Amazon Web Services',
+        completedDate: 'May 2026',
+        credentialType: 'AWS Training Certificate',
+        verificationUrl: '',
+        verificationCode: 'Completed May 2026 • AWS Training & Certification',
+        thumbnail: './images/aws-tech-essentials.svg',
+        pdfUrl: null,
+        thumbnailIsPlaceholder: true,
+        skills: ['EC2', 'S3', 'VPC', 'IAM', 'RDS & DynamoDB', 'CloudWatch'],
+      },
+      {
+        id: 'aws-cloud-quest-cert',
+        title: 'AWS Cloud Quest: Cloud Practitioner',
+        issuer: 'AWS Training & Certification',
+        platform: 'Amazon Web Services',
+        completedDate: 'May 2026',
+        credentialType: 'AWS Hands-On Badge',
+        verificationUrl: '',
+        verificationCode: 'Completed May 2026 • AWS Cloud Quest',
+        thumbnail: './images/aws-cloud-quest.svg',
+        pdfUrl: null,
+        thumbnailIsPlaceholder: true,
+        skills: ['Cloud Architecture', 'Networking', 'Security Groups', 'Load Balancing', 'Serverless'],
+      },
+    ],
+  },
 };

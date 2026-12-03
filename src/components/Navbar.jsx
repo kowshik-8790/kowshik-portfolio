@@ -1,28 +1,30 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useScroll, useSpring, AnimatePresence } from 'motion/react';
-import { Menu, X, Sun, Moon, FileText } from 'lucide-react';
+import { Menu, X, Sun, Moon, FileText, BarChart3, Cloud } from 'lucide-react';
 import { portfolioConfig } from '../config/portfolioConfig';
-
-const NAV_ITEMS = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'certifications', label: 'Certifications' },
-  { id: 'education', label: 'Education' },
-  { id: 'contact', label: 'Contact' },
-];
 
 export default function Navbar({
   darkMode,
   onToggleTheme,
   activeSection,
+  activeTrack,
+  onSelectTrack,
   onNavigate,
   onOpenResume,
 }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const navItems = [
+    { id: 'home', label: 'Home' },
+    { id: 'about', label: 'About' },
+    { id: 'skills', label: 'Skills' },
+    ...(activeTrack === 'data-analyst' ? [{ id: 'experience', label: 'Experience' }] : []),
+    { id: 'projects', label: 'Projects' },
+    { id: 'certifications', label: 'Certifications' },
+    { id: 'education', label: 'Education' },
+    { id: 'contact', label: 'Contact' },
+  ];
 
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -43,6 +45,11 @@ export default function Navbar({
     onNavigate(id);
   };
 
+  const handleTrackSwitch = (track) => {
+    setMobileOpen(false);
+    onSelectTrack(track);
+  };
+
   return (
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
@@ -60,28 +67,62 @@ export default function Navbar({
 
       <nav
         aria-label="Primary Navigation"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3"
       >
-        {/* Logo */}
-        <button
-          type="button"
-          onClick={() => handleNavClick('home')}
-          className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] rounded-md px-1"
-        >
-          <span>{portfolioConfig.brand.logoText.replace('.', '')}</span>
-          <span className="text-[#38BDF8]">.</span>
-        </button>
+        {/* Logo + Career Page Switcher */}
+        <div className="flex items-center gap-3 sm:gap-4">
+          <button
+            type="button"
+            onClick={() => handleNavClick('home')}
+            className="text-xl font-extrabold tracking-tight text-slate-900 dark:text-[#F8FAFC] flex items-center gap-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] rounded-md px-1"
+          >
+            <span>{portfolioConfig.brand.logoText.replace('.', '')}</span>
+            <span className="text-[#38BDF8]">.</span>
+          </button>
+
+          {/* Two Dedicated Career Pages Switcher */}
+          <div
+            role="group"
+            aria-label="Select career track"
+            className="hidden sm:inline-flex items-center p-0.5 rounded-xl bg-slate-100 dark:bg-[#111B2C] border border-slate-200 dark:border-slate-800"
+          >
+            <button
+              type="button"
+              onClick={() => handleTrackSwitch('data-analyst')}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
+                activeTrack === 'data-analyst'
+                  ? 'bg-[#38BDF8] text-[#080C16] shadow-sm'
+                  : 'text-slate-600 dark:text-[#94A3B8] hover:text-slate-900 dark:hover:text-[#F8FAFC]'
+              }`}
+            >
+              <BarChart3 className="w-3.5 h-3.5" />
+              <span>Data Analyst</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => handleTrackSwitch('aws-cloud')}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all ${
+                activeTrack === 'aws-cloud'
+                  ? 'bg-[#38BDF8] text-[#080C16] shadow-sm'
+                  : 'text-slate-600 dark:text-[#94A3B8] hover:text-slate-900 dark:hover:text-[#F8FAFC]'
+              }`}
+            >
+              <Cloud className="w-3.5 h-3.5" />
+              <span>AWS Cloud</span>
+            </button>
+          </div>
+        </div>
 
         {/* Desktop Links */}
-        <ul className="hidden lg:flex items-center gap-1">
-          {NAV_ITEMS.map((item) => {
+        <ul className="hidden xl:flex items-center gap-0.5">
+          {navItems.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <li key={item.id}>
                 <button
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`relative px-3 py-2 text-sm font-medium rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] ${
+                  className={`relative px-2.5 py-2 text-sm font-medium rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8] ${
                     isActive
                       ? 'text-sky-600 dark:text-[#38BDF8]'
                       : 'text-slate-600 dark:text-[#94A3B8] hover:text-slate-900 dark:hover:text-[#F8FAFC]'
@@ -126,7 +167,7 @@ export default function Navbar({
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
-            className="lg:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-[#111B2C]/80 text-slate-700 dark:text-[#F8FAFC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
+            className="xl:hidden p-2 rounded-lg border border-slate-200 dark:border-slate-800 bg-white/70 dark:bg-[#111B2C]/80 text-slate-700 dark:text-[#F8FAFC] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#38BDF8]"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -147,10 +188,38 @@ export default function Navbar({
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.22 }}
-            className="lg:hidden overflow-hidden bg-white/95 dark:bg-[#080C16]/95 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800"
+            className="xl:hidden overflow-hidden bg-white/95 dark:bg-[#080C16]/95 backdrop-blur-xl border-b border-slate-200 dark:border-slate-800"
           >
-            <div className="px-4 py-4 space-y-1">
-              {NAV_ITEMS.map((item) => {
+            <div className="px-4 py-4 space-y-2">
+              {/* Mobile Track Switcher */}
+              <div className="grid grid-cols-2 gap-2 pb-2 border-b border-slate-200 dark:border-slate-800">
+                <button
+                  type="button"
+                  onClick={() => handleTrackSwitch('data-analyst')}
+                  className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold ${
+                    activeTrack === 'data-analyst'
+                      ? 'bg-[#38BDF8] text-[#080C16]'
+                      : 'bg-slate-100 dark:bg-[#111B2C] text-slate-700 dark:text-[#94A3B8]'
+                  }`}
+                >
+                  <BarChart3 className="w-3.5 h-3.5" />
+                  <span>Data Analyst</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleTrackSwitch('aws-cloud')}
+                  className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold ${
+                    activeTrack === 'aws-cloud'
+                      ? 'bg-[#38BDF8] text-[#080C16]'
+                      : 'bg-slate-100 dark:bg-[#111B2C] text-slate-700 dark:text-[#94A3B8]'
+                  }`}
+                >
+                  <Cloud className="w-3.5 h-3.5" />
+                  <span>AWS Cloud</span>
+                </button>
+              </div>
+
+              {navItems.map((item) => {
                 const isActive = activeSection === item.id;
                 return (
                   <button
@@ -167,6 +236,7 @@ export default function Navbar({
                   </button>
                 );
               })}
+
               <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
                 <button
                   type="button"

@@ -16,6 +16,12 @@ import {
   Target,
   TrendingUp,
   AlertTriangle,
+  Cloud,
+  Cpu,
+  Globe,
+  Lock,
+  Network,
+  Terminal,
   Wrench,
   Zap,
 } from 'lucide-react';
@@ -166,6 +172,20 @@ export default function TechIcon({ name, className = 'w-4 h-4' }) {
       return <Wrench className={`${className} text-indigo-400`} aria-hidden="true" />;
     case 'alert':
       return <AlertTriangle className={`${className} text-amber-400`} aria-hidden="true" />;
+    case 'cloud':
+      return <Cloud className={`${className} text-amber-400`} aria-hidden="true" />;
+    case 'lock':
+      return <Lock className={`${className} text-emerald-400`} aria-hidden="true" />;
+    case 'network':
+      return <Network className={`${className} text-sky-400`} aria-hidden="true" />;
+    case 'globe':
+      return <Globe className={`${className} text-indigo-400`} aria-hidden="true" />;
+    case 'terminal':
+      return <Terminal className={`${className} text-emerald-400`} aria-hidden="true" />;
+    case 'cpu':
+      return <Cpu className={`${className} text-sky-400`} aria-hidden="true" />;
+    case 'terraform':
+      return <Layers className={`${className} text-indigo-400`} aria-hidden="true" />;
     case 'api':
     default:
       return <Server className={`${className} text-sky-400`} aria-hidden="true" />;

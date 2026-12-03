@@ -86,8 +86,10 @@ export function LightboxModal({ item, onClose }) {
   );
 }
 
-export function ResumeModal({ isOpen, onClose }) {
-  const { resume, personal } = portfolioConfig;
+export function ResumeModal({ isOpen, onClose, resumeConfig, modalTitle }) {
+  const { personal } = portfolioConfig;
+  const activeResume = resumeConfig || portfolioConfig.resume;
+  const heading = modalTitle || `${personal.name} — Data Analyst Resume`;
 
   useEffect(() => {
     if (!isOpen) return;
@@ -123,15 +125,15 @@ export function ResumeModal({ isOpen, onClose }) {
                 <FileText className="w-5 h-5 text-[#38BDF8]" />
                 <div>
                   <h3 className="text-base font-bold text-[#F8FAFC]">
-                    {personal.name} — Data Analyst Resume
+                    {heading}
                   </h3>
-                  <p className="text-xs font-mono-num text-[#94A3B8]">{resume.filePath}</p>
+                  <p className="text-xs font-mono-num text-[#94A3B8]">{activeResume.filePath}</p>
                 </div>
               </div>
 
               <div className="flex items-center gap-2.5">
                 <a
-                  href={resume.filePath}
+                  href={activeResume.filePath}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-700 text-[#F8FAFC] hover:border-[#38BDF8] text-xs font-semibold"
@@ -140,8 +142,8 @@ export function ResumeModal({ isOpen, onClose }) {
                   <span>Open Tab</span>
                 </a>
                 <a
-                  href={resume.filePath}
-                  download={resume.fileName}
+                  href={activeResume.filePath}
+                  download={activeResume.fileName}
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#38BDF8] to-[#818CF8] text-[#080C16] text-xs font-bold"
                 >
                   <Download className="w-3.5 h-3.5" />
@@ -160,8 +162,8 @@ export function ResumeModal({ isOpen, onClose }) {
 
             <div className="flex-1 bg-[#080C16]">
               <iframe
-                title="Kasanaboina Kowshik Data Analyst Resume"
-                src={resume.filePath}
+                title={heading}
+                src={activeResume.filePath}
                 className="w-full h-full border-0"
               />
             </div>

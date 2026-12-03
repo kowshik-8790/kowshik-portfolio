@@ -3,7 +3,9 @@ import { motion } from 'motion/react';
 import { Award, Calendar, ExternalLink, Eye, ShieldCheck } from 'lucide-react';
 import { portfolioConfig } from '../config/portfolioConfig';
 
-export default function Certifications({ onViewCertificate }) {
+export default function Certifications({ certifications: propCerts, onViewCertificate }) {
+  const certifications = propCerts || portfolioConfig.certifications;
+
   return (
     <section id="certifications" className="py-20 scroll-mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -21,7 +23,7 @@ export default function Certifications({ onViewCertificate }) {
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-7">
-          {portfolioConfig.certifications.map((cert, idx) => (
+          {certifications.map((cert, idx) => (
             <motion.div
               key={cert.id}
               initial={{ opacity: 0, y: 20 }}

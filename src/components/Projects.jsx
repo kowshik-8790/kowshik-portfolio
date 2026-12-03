@@ -3,8 +3,8 @@ import { motion } from 'motion/react';
 import { ArrowRight, Github, Maximize2 } from 'lucide-react';
 import { portfolioConfig } from '../config/portfolioConfig';
 
-export default function Projects({ onSelectProject, onZoomImage }) {
-  const projects = portfolioConfig.projects;
+export default function Projects({ projects: propProjects, onSelectProject, onZoomImage }) {
+  const projects = propProjects || portfolioConfig.projects;
 
   return (
     <section id="projects" className="py-20 scroll-mt-20">
@@ -39,15 +39,13 @@ export default function Projects({ onSelectProject, onZoomImage }) {
                 <div className="relative h-56 sm:h-60 bg-[#080C16] overflow-hidden">
                   <img
                     src={project.screenshot}
-                    alt={`${project.title} dashboard preview`}
+                    alt={`${project.title} preview`}
                     loading="lazy"
                     onClick={() =>
                       onZoomImage({
                         title: project.title,
                         image: project.screenshot,
-                        subtitle: project.screenshotIsPlaceholder
-                          ? 'Dashboard Screenshot Placeholder — Replace with exported Power BI / App screenshot in portfolioConfig.js'
-                          : project.datasetBadge,
+                        subtitle: project.datasetBadge,
                       })
                     }
                     className="w-full h-full object-cover object-top cursor-pointer transition-transform duration-500 group-hover:scale-[1.03]"
@@ -60,12 +58,10 @@ export default function Projects({ onSelectProject, onZoomImage }) {
                       onZoomImage({
                         title: project.title,
                         image: project.screenshot,
-                        subtitle: project.screenshotIsPlaceholder
-                          ? 'Dashboard Screenshot Placeholder — Replace with exported Power BI / App screenshot in portfolioConfig.js'
-                          : project.datasetBadge,
+                        subtitle: project.datasetBadge,
                       })
                     }
-                    aria-label={`View ${project.title} screenshot full screen`}
+                    aria-label={`View ${project.title} preview`}
                     className="opacity-0 group-hover:opacity-100 focus:opacity-100 transition-opacity duration-200 absolute top-3 right-3 p-2 rounded-lg bg-[#080C16]/80 text-[#F8FAFC] border border-slate-700 hover:border-[#38BDF8] hover:text-[#38BDF8]"
                   >
                     <Maximize2 className="w-4 h-4" />

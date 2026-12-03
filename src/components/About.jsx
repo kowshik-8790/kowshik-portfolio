@@ -3,8 +3,8 @@ import { motion } from 'motion/react';
 import { GraduationCap, MapPin, Mail } from 'lucide-react';
 import { portfolioConfig } from '../config/portfolioConfig';
 
-export default function About() {
-  const { about, personal } = portfolioConfig;
+export default function About({ paragraphs, targetRoles }) {
+  const { personal } = portfolioConfig;
 
   return (
     <section id="about" className="py-20 scroll-mt-20">
@@ -32,7 +32,7 @@ export default function About() {
             transition={{ duration: 0.5 }}
             className="lg:col-span-7 glass-card rounded-2xl p-6 sm:p-8 space-y-4"
           >
-            {about.paragraphs.map((para, idx) => (
+            {paragraphs.map((para, idx) => (
               <p
                 key={idx}
                 className="text-slate-700 dark:text-[#94A3B8] text-base leading-relaxed"
@@ -111,7 +111,7 @@ export default function About() {
                 Target Roles
               </p>
               <p className="text-sm font-semibold text-slate-900 dark:text-[#F8FAFC] mt-1">
-                Data Analyst Intern &bull; Junior Data Analyst &bull; BI Analyst (Power BI / SQL)
+                {targetRoles}
               </p>
             </div>
           </motion.div>
